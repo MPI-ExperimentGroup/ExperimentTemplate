@@ -71,7 +71,7 @@ public class UmlGenerator {
 
         SourceStringReader reader = new SourceStringReader(stringBuilder.toString());
         final ByteArrayOutputStream arrayOutputStream = new ByteArrayOutputStream();
-        String desc = reader.generateImage(arrayOutputStream, new FileFormatOption(FileFormat.SVG));
+        String desc = reader.outputImage(arrayOutputStream, new FileFormatOption(FileFormat.SVG)).getDescription();
         arrayOutputStream.close();
         //System.out.println(desc);
         //System.out.println(stringBuilder.toString());
