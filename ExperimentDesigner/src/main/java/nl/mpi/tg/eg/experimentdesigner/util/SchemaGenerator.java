@@ -21,8 +21,10 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.StringWriter;
 import java.io.Writer;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -224,46 +226,103 @@ public class SchemaGenerator extends AbstractSchemaGenerator {
 // todo: constrain back to always refer to an presenter that exists
 ////        writer.append("<xs:assert test=\"count(*/metadataField) le 0\"/>"); // todo: apply this test to enforce presenter type constraints if possible
 
+    /**
+     * Identifies an attribute declaration by everything except whether it is
+     * required, because "use" is given where the attribute is referenced.
+     */
+    private static String attributeSignature(final DocumentationAttribute attribute) {
+        return attribute.name + "\u0000" + attribute.typeName + "\u0000" + Arrays.toString(attribute.restriction) + "\u0000" + attribute.documentation;
+    }
+
+    // During the counting pass this holds how often each attribute declaration occurs, otherwise it is null.
+    private Map<String, Integer> attributeSignatureCounts = null;
+    private final Map<String, DocumentationAttribute> attributesBySignature = new LinkedHashMap<>();
+    // Attribute declarations that are written once at the top level and referenced wherever they are used.
+    private final Map<String, DocumentationAttribute> globalAttributes = new LinkedHashMap<>();
+
+    private void selectGlobalAttributes() {
+        // An attribute name can only be declared once at the top level, so when a name has several
+        // variants (different type or documentation) only the most used one is shared, the others stay local.
+        final Map<String, String> mostUsedSignatureByName = new HashMap<>();
+        for (Map.Entry<String, DocumentationAttribute> entry : attributesBySignature.entrySet()) {
+            final String name = entry.getValue().name;
+            final String currentBest = mostUsedSignatureByName.get(name);
+            if (currentBest == null || attributeSignatureCounts.get(entry.getKey()) > attributeSignatureCounts.get(currentBest)) {
+                mostUsedSignatureByName.put(name, entry.getKey());
+            }
+        }
+        for (Map.Entry<String, DocumentationAttribute> entry : attributesBySignature.entrySet()) {
+            if (attributeSignatureCounts.get(entry.getKey()) > 1 && entry.getKey().equals(mostUsedSignatureByName.get(entry.getValue().name))) {
+                globalAttributes.put(entry.getKey(), entry.getValue());
+            }
+        }
+    }
+
+    private void addGlobalAttributes(final Writer writer) throws IOException {
+        for (DocumentationAttribute attribute : globalAttributes.values()) {
+            addAttributeDeclaration(writer, attribute, false);
+        }
+    }
+
+    private void addAttributeDeclaration(final Writer writer, final DocumentationAttribute attribute, final boolean includeUse) throws IOException {
+        final boolean hasInlineRestriction = attribute.restriction != null && attribute.typeName == null;
+        writer.append("<xs:attribute name=\"").append(attribute.name).append("\"");
+        if (attribute.typeName != null) {
+            writer.append(" type=\"").append(attribute.typeName).append("\"");
+        }
+        if (includeUse && !attribute.optional) {
+            writer.append(" use=\"required\"");
+        }
+        if (attribute.documentation == null && !hasInlineRestriction) {
+            writer.append("/>\n");
+            return;
+        }
+        writer.append(">\n");
+        if (attribute.documentation != null) {
+            writer.append("<xs:annotation>\n");
+            writer.append("<xs:documentation>");
+            writer.append(attribute.documentation);
+            writer.append("</xs:documentation>\n");
+            writer.append("</xs:annotation>\n");
+        }
+        if (hasInlineRestriction) {
+            writer.append("<xs:simpleType>\n");
+            writer.append("<xs:restriction>\n");
+            writer.append("<xs:simpleType>\n");
+            writer.append("<xs:list>\n");
+            writer.append("<xs:simpleType>\n");
+            writer.append("<xs:restriction base=\"xs:token\">\n");
+            for (String value : attribute.restriction) {
+                writer.append("<xs:enumeration value=\"");
+                writer.append(value);
+                writer.append("\"/>\n");
+            }
+            writer.append("</xs:restriction>\n");
+            writer.append("</xs:simpleType>\n");
+            writer.append("</xs:list>\n");
+            writer.append("</xs:simpleType>\n");
+            writer.append("<xs:minLength value=\"1\"/>\n");
+            writer.append("</xs:restriction>\n");
+            writer.append("</xs:simpleType>\n");
+        }
+        writer.append("</xs:attribute>\n");
+    }
+
     private void addAttributes(final Writer writer, final DocumentationElement currentElement) throws IOException {
-        for (DocumentationAttribute attributeTypes : currentElement.attributeTypes) {
-            writer.append("<xs:attribute name=\"").append(attributeTypes.name);
-            if (attributeTypes.typeName != null) {
-                writer.append("\" type=\"").append(attributeTypes.typeName);
+        for (DocumentationAttribute attribute : currentElement.attributeTypes) {
+            final String signature = attributeSignature(attribute);
+            if (attributeSignatureCounts != null) {
+                attributeSignatureCounts.merge(signature, 1, Integer::sum);
+                attributesBySignature.putIfAbsent(signature, attribute);
             }
-//            writer.append("\" use=\"" + ((attributeTypes.optional) ? "optional" : "required") + "\"" + ((attributeTypes.restriction == null) ? "/" : "") + ">\n");
-            if (!attributeTypes.optional) {
-                writer.append("\" use=\"required");
-            }
-            writer.append(((!(attributeTypes.restriction != null && attributeTypes.typeName == null) && attributeTypes.documentation == null) ? "\"/" : "\"") + ">\n");
-            if (attributeTypes.documentation != null) {
-                writer.append("<xs:annotation>\n");
-                writer.append("<xs:documentation>");
-                writer.append(attributeTypes.documentation);
-                writer.append("</xs:documentation>\n");
-                writer.append("</xs:annotation>\n");
-            }
-            if (attributeTypes.restriction != null && attributeTypes.typeName == null) {
-                writer.append("<xs:simpleType>\n");
-                writer.append("<xs:restriction>\n");
-                writer.append("<xs:simpleType>\n");
-                writer.append("<xs:list>\n");
-                writer.append("<xs:simpleType>\n");
-                writer.append("<xs:restriction base=\"xs:token\">\n");
-                for (String value : attributeTypes.restriction) {
-                    writer.append("<xs:enumeration value=\"");
-                    writer.append(value);
-                    writer.append("\"/>\n");
+            if (globalAttributes.containsKey(signature)) {
+                writer.append("<xs:attribute ref=\"").append(attribute.name).append("\"");
+                if (!attribute.optional) {
+                    writer.append(" use=\"required\"");
                 }
-                writer.append("</xs:restriction>\n");
-                writer.append("</xs:simpleType>\n");
-                writer.append("</xs:list>\n");
-                writer.append("</xs:simpleType>\n");
-                writer.append("<xs:minLength value=\"1\"/>\n");
-                writer.append("</xs:restriction>\n");
-                writer.append("</xs:simpleType>\n");
-            }
-            if (!(attributeTypes.restriction != null && attributeTypes.typeName == null && attributeTypes.documentation == null)) {
-                writer.append("</xs:attribute>\n");
+                writer.append("/>\n");
+            } else {
+                addAttributeDeclaration(writer, attribute, true);
             }
         }
         /*        if (currentElement.allowsCustomImplementation) {
@@ -626,8 +685,25 @@ public class SchemaGenerator extends AbstractSchemaGenerator {
     }
 
     public void appendContents(Writer writer) throws IOException {
+        // The schema is generated twice: the first pass only counts how often each attribute declaration
+        // occurs, so that repeated declarations (and their documentation) can be written once at the top
+        // level in the second pass and referenced from each element that uses them.
+        globalAttributes.clear();
+        attributesBySignature.clear();
+        attributeSignatureCounts = new HashMap<>();
+        try {
+            writeSchema(new StringWriter());
+            selectGlobalAttributes();
+        } finally {
+            attributeSignatureCounts = null;
+        }
+        writeSchema(writer);
+    }
+
+    private void writeSchema(Writer writer) throws IOException {
         getStart(writer);
         addExperiment(writer, FeatureAttribute.values());
+        addGlobalAttributes(writer);
 //        writer.append("<!--experiment-->\n");
         addElement(writer, rootElement, false);
 //        writer.append("<!--deploymentType-->\n");
