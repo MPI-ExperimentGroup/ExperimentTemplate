@@ -5492,27 +5492,7 @@
 </xs:annotation>
 </xs:attribute>
 </xs:complexType>
-<xs:group name="sequenceOnceOrdered_hasMetadataErrorSuccessType">
-<xs:sequence>
-<xs:element name="onSuccess" type="onSuccessType"/>
-<xs:element name="onValidationError" type="onValidationErrorType"/>
-<xs:element name="onNetworkError" type="onNetworkErrorType"/>
-<xs:element name="dataAgreementError" type="dataAgreementErrorType"/>
-</xs:sequence>
-</xs:group>
-<xs:group name="sequenceOnceOrdered_hasKeyInputsConditionType">
-<xs:sequence>
-<xs:element name="onKeyUp" type="onKeyUpType"/>
-<xs:element name="onKeyDown" type="onKeyDownType"/>
-</xs:sequence>
-</xs:group>
-<xs:group name="sequenceOnceOrdered_hasErrorTimeCriticalType">
-<xs:sequence>
-<xs:element name="onTime" type="onTimeType"/>
-<xs:element name="onError" type="onErrorType"/>
-</xs:sequence>
-</xs:group>
-<xs:group name="choiceAnyCount_groupNetworkActionType">
+<xs:group name="sharedChoice1Type">
 <xs:choice>
 <xs:element name="htmlText" type="htmlTextType"/>
 <xs:element name="htmlTokenText" type="htmlTokenTextType"/>
@@ -5525,25 +5505,114 @@
 <xs:element name="groupStimuli" type="groupStimuliType"/>
 <xs:element name="loadStimulus" type="loadStimulusType"/>
 <xs:element name="loadStimulusPlugin" type="loadStimulusPluginType"/>
-<xs:element name="withMatchingStimulus" type="withMatchingStimulusType"/>
 <xs:element name="loadSdCardStimulus" type="loadSdCardStimulusType"/>
-<xs:element name="currentStimulusHasTag" type="currentStimulusHasTagType"/>
 <xs:element name="clearStimulusResponses" type="clearStimulusResponsesType"/>
+<xs:element name="targetButton" type="targetButtonType"/>
+<xs:element name="hotKeyInput" type="hotKeyInputType"/>
+<xs:element name="svgLoadGroups" type="svgLoadGroupsType"/>
+<xs:element name="targetFooterButton" type="targetFooterButtonType"/>
+<xs:element name="actionFooterButton" type="actionFooterButtonType"/>
+<xs:element name="addPadding" type="addPaddingType"/>
+<xs:element name="localStorageData" type="localStorageDataType"/>
+<xs:element name="stimuliValidation" type="stimuliValidationType"/>
+<xs:element name="addKeyboardDebug" type="addKeyboardDebugType"/>
+<xs:element name="uploadUsersDataMenu" type="uploadUsersDataMenuType"/>
+<xs:element name="addDebugWidgets" type="addDebugWidgetsType"/>
+<xs:element name="allMetadataFields" type="allMetadataFieldsType"/>
+<xs:element name="metadataField" type="metadataFieldType"/>
+<xs:element name="metadataFieldConnection" type="metadataFieldConnectionType"/>
+<xs:element name="metadataFieldVisibilityDependant" type="metadataFieldVisibilityDependantType"/>
+<xs:element name="metadataFieldDateTriggered" type="metadataFieldDateTriggeredType"/>
+<xs:element name="saveMetadataButton" type="saveMetadataButtonType"/>
+<xs:element name="createUserButton" type="createUserButtonType"/>
+<xs:element name="switchUserIdButton" type="switchUserIdButtonType"/>
+<xs:element name="selectUserMenu" type="selectUserMenuType"/>
+<xs:element name="selectLocaleMenu" type="selectLocaleMenuType"/>
+<xs:element name="eraseLocalStorageButton" type="eraseLocalStorageButtonType"/>
+<xs:element name="eraseUsersDataButton" type="eraseUsersDataButtonType"/>
+<xs:element name="showCurrentMs" type="showCurrentMsType"/>
+<xs:element name="serverValueAssign" type="serverValueAssignType"/>
+<xs:element name="serverValueComplete" type="serverValueCompleteType"/>
+<xs:element name="cancelPauseTimers" type="cancelPauseTimersType"/>
+<xs:element name="cancelPauseAll" type="cancelPauseAllType"/>
+<xs:element name="displayCompletionCode" type="displayCompletionCodeType"/>
+<xs:element name="generateCompletionCode" type="generateCompletionCodeType"/>
+<xs:element name="sendAllData" type="sendAllDataType"/>
+<xs:element name="sendMetadata" type="sendMetadataType"/>
+<xs:element name="redirectToUrl" type="redirectToUrlType"/>
+<xs:element name="eraseLocalStorageOnWindowClosing" type="eraseLocalStorageOnWindowClosingType"/>
+<xs:element name="centrePage" type="centrePageType"/>
+<xs:element name="clearPage" type="clearPageType"/>
+<xs:element name="backgroundImage" type="backgroundImageType"/>
+<xs:element name="allMenuItems" type="allMenuItemsType"/>
+<xs:element name="addKinTypeGui" type="addKinTypeGuiType"/>
+<xs:element name="hasGetParameter" type="hasGetParameterType"/>
+<xs:element name="hasMetadataValue" type="hasMetadataValueType"/>
+<xs:element name="setMetadataValue" type="setMetadataValueType"/>
+<xs:element name="matchOnEvalTokens" type="matchOnEvalTokensType"/>
+<xs:element name="progressIndicator" type="progressIndicatorType"/>
+<xs:element name="setMetadataEvalTokens" type="setMetadataEvalTokensType"/>
+<xs:element name="activateRandomItem" type="activateRandomItemType"/>
+<xs:element name="gotoPresenter" type="gotoPresenterType"/>
+<xs:element name="gotoNextPresenter" type="gotoNextPresenterType"/>
+<xs:element name="audioButton" type="audioButtonType"/>
+<xs:element name="preloadAllStimuli" type="preloadAllStimuliType"/>
+<xs:element name="pause" type="pauseType"/>
+<xs:element name="requestNotification" type="requestNotificationType"/>
+<xs:element name="startTimer" type="startTimerType"/>
+<xs:element name="compareTimer" type="compareTimerType"/>
+<xs:element name="logTimerValue" type="logTimerValueType"/>
+<xs:element name="timerLabel" type="timerLabelType"/>
+<xs:element name="randomMsPause" type="randomMsPauseType"/>
+<xs:element name="evaluatePause" type="evaluatePauseType"/>
+<xs:element name="addTimerTrigger" type="addTimerTriggerType"/>
+<xs:element name="startFrameRateTimer" type="startFrameRateTimerType"/>
+<xs:element name="addMediaTrigger" type="addMediaTriggerType"/>
+<xs:element name="addRecorderDtmfTrigger" type="addRecorderDtmfTriggerType"/>
+<xs:element name="addRecorderLevelTrigger" type="addRecorderLevelTriggerType"/>
+<xs:element name="triggerDefinition" type="triggerDefinitionType"/>
+<xs:element name="habituationParadigmListener" type="habituationParadigmListenerType"/>
+<xs:element name="triggerMatching" type="triggerMatchingType"/>
+<xs:element name="triggerRandom" type="triggerRandomType"/>
+<xs:element name="resetTrigger" type="resetTriggerType"/>
+<xs:element name="countdownLabel" type="countdownLabelType"/>
+<xs:element name="kinTypeStringDiagram" type="kinTypeStringDiagramType"/>
+<xs:element name="loadKinTypeStringDiagram" type="loadKinTypeStringDiagramType"/>
+<xs:element name="editableKinEntitesDiagram" type="editableKinEntitesDiagramType"/>
+<xs:element name="existingUserCheck" type="existingUserCheckType"/>
+<xs:element name="table" type="tableType"/>
+<xs:element name="row" type="rowType"/>
+<xs:element name="column" type="columnType"/>
+<xs:element name="regionAppend" type="regionAppendType"/>
+<xs:element name="regionReplace" type="regionReplaceType"/>
+<xs:element name="regionClear" type="regionClearType"/>
+<xs:element name="audioInputSelectWeb" type="audioInputSelectWebType"/>
+<xs:element name="videoInputSelectWeb" type="videoInputSelectWebType"/>
+<xs:element name="showHtmlPopup" type="showHtmlPopupType"/>
+<xs:element name="helpDialogue" type="helpDialogueType"/>
+<xs:element name="userInfo" type="userInfoType"/>
+<xs:element name="versionData" type="versionDataType"/>
+<xs:element name="showColourReport" type="showColourReportType"/>
+<xs:element name="scoreLabel" type="scoreLabelType"/>
+<xs:element name="clearCurrentScore" type="clearCurrentScoreType"/>
+<xs:element name="scoreIncrement" type="scoreIncrementType"/>
+<xs:element name="bestScoreAboveThreshold" type="bestScoreAboveThresholdType"/>
+<xs:element name="totalScoreAboveThreshold" type="totalScoreAboveThresholdType"/>
+<xs:element name="scoreAboveThreshold" type="scoreAboveThresholdType"/>
+<xs:element name="resetStimulus" type="resetStimulusType"/>
+<xs:element name="submitTestResults" type="submitTestResultsType"/>
+<xs:element name="validateMetadata" type="validateMetadataType"/>
+<xs:element name="transmitResults" type="transmitResultsType"/>
+</xs:choice>
+</xs:group>
+<xs:group name="sharedChoice2Type">
+<xs:choice>
+<xs:element name="withMatchingStimulus" type="withMatchingStimulusType"/>
+<xs:element name="currentStimulusHasTag" type="currentStimulusHasTagType"/>
 <xs:element name="validateStimuliResponses" type="validateStimuliResponsesType"/>
 <xs:element name="stimulusExists" type="stimulusExistsType"/>
 <xs:element name="showStimuliReport" type="showStimuliReportType"/>
 <xs:element name="sendStimuliReport" type="sendStimuliReportType"/>
-<xs:element name="targetButton" type="targetButtonType"/>
-<xs:element name="hotKeyInput" type="hotKeyInputType"/>
-<xs:element name="actionButton" type="actionButtonType"/>
-<xs:element name="actionTokenButton" type="actionTokenButtonType"/>
-<xs:element name="disableButtonGroup" type="disableButtonGroupType"/>
-<xs:element name="enableButtonGroup" type="enableButtonGroupType"/>
-<xs:element name="hideButtonGroup" type="hideButtonGroupType"/>
-<xs:element name="styleButtonGroup" type="styleButtonGroupType"/>
-<xs:element name="showButtonGroup" type="showButtonGroupType"/>
-<xs:element name="requestFocus" type="requestFocusType"/>
-<xs:element name="svgLoadGroups" type="svgLoadGroupsType"/>
 <xs:element name="stimulusButton" type="stimulusButtonType"/>
 <xs:element name="stimulusSlider" type="stimulusSliderType"/>
 <xs:element name="touchInputCapture" type="touchInputCaptureType"/>
@@ -5560,106 +5629,21 @@
 <xs:element name="setStimulusCodeResponse" type="setStimulusCodeResponseType"/>
 <xs:element name="addStimulusCodeResponseValidation" type="addStimulusCodeResponseValidationType"/>
 <xs:element name="ratingFooterButton" type="ratingFooterButtonType"/>
-<xs:element name="targetFooterButton" type="targetFooterButtonType"/>
-<xs:element name="actionFooterButton" type="actionFooterButtonType"/>
-<xs:element name="addPadding" type="addPaddingType"/>
-<xs:element name="localStorageData" type="localStorageDataType"/>
-<xs:element name="stimuliValidation" type="stimuliValidationType"/>
-<xs:element name="addKeyboardDebug" type="addKeyboardDebugType"/>
-<xs:element name="uploadUsersDataMenu" type="uploadUsersDataMenuType"/>
-<xs:element name="addDebugWidgets" type="addDebugWidgetsType"/>
-<xs:element name="allMetadataFields" type="allMetadataFieldsType"/>
-<xs:element name="metadataField" type="metadataFieldType"/>
 <xs:element name="stimulusMetadataField" type="stimulusMetadataFieldType"/>
-<xs:element name="metadataFieldConnection" type="metadataFieldConnectionType"/>
-<xs:element name="metadataFieldVisibilityDependant" type="metadataFieldVisibilityDependantType"/>
-<xs:element name="metadataFieldDateTriggered" type="metadataFieldDateTriggeredType"/>
-<xs:element name="saveMetadataButton" type="saveMetadataButtonType"/>
-<xs:element name="createUserButton" type="createUserButtonType"/>
-<xs:element name="switchUserIdButton" type="switchUserIdButtonType"/>
-<xs:element name="selectUserMenu" type="selectUserMenuType"/>
-<xs:element name="selectLocaleMenu" type="selectLocaleMenuType"/>
-<xs:element name="eraseLocalStorageButton" type="eraseLocalStorageButtonType"/>
-<xs:element name="eraseUsersDataButton" type="eraseUsersDataButtonType"/>
-<xs:element name="showCurrentMs" type="showCurrentMsType"/>
-<xs:element name="serverValueAssign" type="serverValueAssignType"/>
-<xs:element name="serverValueComplete" type="serverValueCompleteType"/>
-<xs:element name="cancelPauseTimers" type="cancelPauseTimersType"/>
-<xs:element name="cancelPauseAll" type="cancelPauseAllType"/>
 <xs:element name="showStimulusProgress" type="showStimulusProgressType"/>
-<xs:element name="displayCompletionCode" type="displayCompletionCodeType"/>
-<xs:element name="generateCompletionCode" type="generateCompletionCodeType"/>
-<xs:element name="sendAllData" type="sendAllDataType"/>
-<xs:element name="sendMetadata" type="sendMetadataType"/>
-<xs:element name="redirectToUrl" type="redirectToUrlType"/>
-<xs:element name="eraseLocalStorageOnWindowClosing" type="eraseLocalStorageOnWindowClosingType"/>
 <xs:element name="keepStimulus" type="keepStimulusType"/>
 <xs:element name="removeMatchingStimulus" type="removeMatchingStimulusType"/>
-<xs:element name="centrePage" type="centrePageType"/>
-<xs:element name="clearPage" type="clearPageType"/>
-<xs:element name="backgroundImage" type="backgroundImageType"/>
-<xs:element name="allMenuItems" type="allMenuItemsType"/>
 <xs:element name="prevStimulusButton" type="prevStimulusButtonType"/>
 <xs:element name="nextStimulusButton" type="nextStimulusButtonType"/>
 <xs:element name="nextStimulus" type="nextStimulusType"/>
 <xs:element name="prevStimulus" type="prevStimulusType"/>
 <xs:element name="nextMatchingStimulus" type="nextMatchingStimulusType"/>
-<xs:element name="addKinTypeGui" type="addKinTypeGuiType"/>
-<xs:element name="hasGetParameter" type="hasGetParameterType"/>
-<xs:element name="hasMetadataValue" type="hasMetadataValueType"/>
-<xs:element name="setMetadataValue" type="setMetadataValueType"/>
-<xs:element name="matchOnEvalTokens" type="matchOnEvalTokensType"/>
-<xs:element name="progressIndicator" type="progressIndicatorType"/>
-<xs:element name="setMetadataEvalTokens" type="setMetadataEvalTokensType"/>
-<xs:element name="activateRandomItem" type="activateRandomItemType"/>
-<xs:element name="gotoPresenter" type="gotoPresenterType"/>
-<xs:element name="gotoNextPresenter" type="gotoNextPresenterType"/>
-<xs:element name="logTimeStamp" type="logTimeStampType"/>
-<xs:element name="zeroStimulusStopwatch" type="zeroStimulusStopwatchType"/>
-<xs:element name="stopStimulusStopwatch" type="stopStimulusStopwatchType"/>
-<xs:element name="hardwareTimeStamp" type="hardwareTimeStampType"/>
-<xs:element name="recorderToneInjection" type="recorderToneInjectionType"/>
-<xs:element name="dtmfTone" type="dtmfToneType"/>
-<xs:element name="audioButton" type="audioButtonType"/>
-<xs:element name="preloadAllStimuli" type="preloadAllStimuliType"/>
 <xs:element name="showStimulus" type="showStimulusType"/>
 <xs:element name="showStimulusGrid" type="showStimulusGridType"/>
 <xs:element name="matchingStimulusGrid" type="matchingStimulusGridType"/>
-<xs:element name="pause" type="pauseType"/>
-<xs:element name="doLater" type="doLaterType"/>
-<xs:element name="requestNotification" type="requestNotificationType"/>
-<xs:element name="startTimer" type="startTimerType"/>
-<xs:element name="compareTimer" type="compareTimerType"/>
-<xs:element name="clearTimer" type="clearTimerType"/>
-<xs:element name="logTimerValue" type="logTimerValueType"/>
-<xs:element name="timerLabel" type="timerLabelType"/>
-<xs:element name="randomMsPause" type="randomMsPauseType"/>
-<xs:element name="evaluatePause" type="evaluatePauseType"/>
-<xs:element name="addTimerTrigger" type="addTimerTriggerType"/>
-<xs:element name="startFrameRateTimer" type="startFrameRateTimerType"/>
-<xs:element name="addMediaTrigger" type="addMediaTriggerType"/>
-<xs:element name="addRecorderDtmfTrigger" type="addRecorderDtmfTriggerType"/>
-<xs:element name="addRecorderLevelTrigger" type="addRecorderLevelTriggerType"/>
-<xs:element name="triggerDefinition" type="triggerDefinitionType"/>
-<xs:element name="habituationParadigmListener" type="habituationParadigmListenerType"/>
-<xs:element name="triggerMatching" type="triggerMatchingType"/>
-<xs:element name="triggerRandom" type="triggerRandomType"/>
-<xs:element name="resetTrigger" type="resetTriggerType"/>
-<xs:element name="countdownLabel" type="countdownLabelType"/>
 <xs:element name="stimulusPause" type="stimulusPauseType"/>
 <xs:element name="stimulusLabel" type="stimulusLabelType"/>
-<xs:element name="kinTypeStringDiagram" type="kinTypeStringDiagramType"/>
-<xs:element name="loadKinTypeStringDiagram" type="loadKinTypeStringDiagramType"/>
-<xs:element name="editableKinEntitesDiagram" type="editableKinEntitesDiagramType"/>
-<xs:element name="existingUserCheck" type="existingUserCheckType"/>
-<xs:element name="table" type="tableType"/>
-<xs:element name="row" type="rowType"/>
-<xs:element name="column" type="columnType"/>
-<xs:element name="regionAppend" type="regionAppendType"/>
-<xs:element name="regionStyle" type="regionStyleType"/>
 <xs:element name="regionCodeStyle" type="regionCodeStyleType"/>
-<xs:element name="regionReplace" type="regionReplaceType"/>
-<xs:element name="regionClear" type="regionClearType"/>
 <xs:element name="regionDragDrop" type="regionDragDropType"/>
 <xs:element name="stimulusPresent" type="stimulusPresentType"/>
 <xs:element name="stimulusImage" type="stimulusImageType"/>
@@ -5669,25 +5653,70 @@
 <xs:element name="stimulusVideo" type="stimulusVideoType"/>
 <xs:element name="stimulusCodeAudio" type="stimulusCodeAudioType"/>
 <xs:element name="stimulusAudio" type="stimulusAudioType"/>
+<xs:element name="stimulusImageCapture" type="stimulusImageCaptureType"/>
+<xs:element name="VideoPanel" type="VideoPanelType"/>
+<xs:element name="AnnotationTimelinePanel" type="AnnotationTimelinePanelType"/>
+<xs:element name="startAudioRecorderWeb" type="startAudioRecorderWebType"/>
+<xs:element name="startAudioRecorderApp" type="startAudioRecorderAppType"/>
+<xs:element name="streamRecordStart" type="streamRecordStartType"/>
+<xs:element name="streamRecordStop" type="streamRecordStopType"/>
+</xs:choice>
+</xs:group>
+<xs:group name="sharedChoice3Type">
+<xs:choice>
+<xs:element name="actionButton" type="actionButtonType"/>
+<xs:element name="actionTokenButton" type="actionTokenButtonType"/>
+</xs:choice>
+</xs:group>
+<xs:group name="sharedChoice4Type">
+<xs:choice>
+<xs:element name="disableButtonGroup" type="disableButtonGroupType"/>
+<xs:element name="enableButtonGroup" type="enableButtonGroupType"/>
+<xs:element name="hideButtonGroup" type="hideButtonGroupType"/>
+<xs:element name="styleButtonGroup" type="styleButtonGroupType"/>
+<xs:element name="showButtonGroup" type="showButtonGroupType"/>
+<xs:element name="requestFocus" type="requestFocusType"/>
+<xs:element name="logTimeStamp" type="logTimeStampType"/>
+<xs:element name="zeroStimulusStopwatch" type="zeroStimulusStopwatchType"/>
+<xs:element name="stopStimulusStopwatch" type="stopStimulusStopwatchType"/>
+<xs:element name="hardwareTimeStamp" type="hardwareTimeStampType"/>
+<xs:element name="recorderToneInjection" type="recorderToneInjectionType"/>
+<xs:element name="dtmfTone" type="dtmfToneType"/>
+<xs:element name="doLater" type="doLaterType"/>
+<xs:element name="clearTimer" type="clearTimerType"/>
+<xs:element name="regionStyle" type="regionStyleType"/>
 <xs:element name="playMedia" type="playMediaType"/>
 <xs:element name="rewindMedia" type="rewindMediaType"/>
 <xs:element name="pauseMedia" type="pauseMediaType"/>
 <xs:element name="logMediaTimeStamp" type="logMediaTimeStampType"/>
-<xs:element name="stimulusImageCapture" type="stimulusImageCaptureType"/>
-<xs:element name="VideoPanel" type="VideoPanelType"/>
-<xs:element name="AnnotationTimelinePanel" type="AnnotationTimelinePanelType"/>
-<xs:element name="audioInputSelectWeb" type="audioInputSelectWebType"/>
-<xs:element name="videoInputSelectWeb" type="videoInputSelectWebType"/>
-<xs:element name="startAudioRecorderWeb" type="startAudioRecorderWebType"/>
-<xs:element name="startAudioRecorderApp" type="startAudioRecorderAppType"/>
+</xs:choice>
+</xs:group>
+<xs:group name="sharedChoice5Type">
+<xs:choice>
+<xs:element name="svgGroupAdd" type="svgGroupAddType"/>
+<xs:element name="svgSetLabel" type="svgSetLabelType"/>
+<xs:element name="svgGroupShow" type="svgGroupShowType"/>
+<xs:element name="svgGroupAction" type="svgGroupActionType"/>
+<xs:element name="svgGroupMatching" type="svgGroupMatchingType"/>
+</xs:choice>
+</xs:group>
+<xs:group name="sharedChoice6Type">
+<xs:choice>
+<xs:element name="touchInputLabelButton" type="touchInputLabelButtonType"/>
+<xs:element name="touchInputImageButton" type="touchInputImageButtonType"/>
+<xs:element name="touchInputVideoButton" type="touchInputVideoButtonType"/>
+<xs:element name="touchInputStop" type="touchInputStopType"/>
+</xs:choice>
+</xs:group>
+<xs:group name="sharedChoice7Type">
+<xs:choice>
 <xs:element name="stopAudioRecorder" type="stopAudioRecorderType"/>
 <xs:element name="startAudioRecorderTag" type="startAudioRecorderTagType"/>
 <xs:element name="endAudioRecorderTag" type="endAudioRecorderTagType"/>
-<xs:element name="showHtmlPopup" type="showHtmlPopupType"/>
-<xs:element name="helpDialogue" type="helpDialogueType"/>
-<xs:element name="userInfo" type="userInfoType"/>
-<xs:element name="versionData" type="versionDataType"/>
-<xs:element name="showColourReport" type="showColourReportType"/>
+</xs:choice>
+</xs:group>
+<xs:group name="sharedChoice8Type">
+<xs:choice>
 <xs:element name="groupMemberCodeLabel" type="groupMemberCodeLabelType"/>
 <xs:element name="groupMemberLabel" type="groupMemberLabelType"/>
 <xs:element name="groupMessageLabel" type="groupMessageLabelType"/>
@@ -5695,38 +5724,26 @@
 <xs:element name="groupResponseFeedback" type="groupResponseFeedbackType"/>
 <xs:element name="groupScoreLabel" type="groupScoreLabelType"/>
 <xs:element name="groupChannelScoreLabel" type="groupChannelScoreLabelType"/>
-<xs:element name="scoreLabel" type="scoreLabelType"/>
 <xs:element name="submitGroupEvent" type="submitGroupEventType"/>
 <xs:element name="sendGroupMessageButton" type="sendGroupMessageButtonType"/>
 <xs:element name="sendGroupMessage" type="sendGroupMessageType"/>
 <xs:element name="sendGroupStoredMessage" type="sendGroupStoredMessageType"/>
 <xs:element name="streamGroupCanvas" type="streamGroupCanvasType"/>
 <xs:element name="streamGroupCamera" type="streamGroupCameraType"/>
-<xs:element name="streamRecordStart" type="streamRecordStartType"/>
-<xs:element name="streamRecordStop" type="streamRecordStopType"/>
 <xs:element name="sendGroupTokenMessage" type="sendGroupTokenMessageType"/>
-<xs:element name="clearCurrentScore" type="clearCurrentScoreType"/>
-<xs:element name="scoreIncrement" type="scoreIncrementType"/>
-<xs:element name="bestScoreAboveThreshold" type="bestScoreAboveThresholdType"/>
-<xs:element name="totalScoreAboveThreshold" type="totalScoreAboveThresholdType"/>
-<xs:element name="scoreAboveThreshold" type="scoreAboveThresholdType"/>
-<xs:element name="resetStimulus" type="resetStimulusType"/>
-<xs:element name="submitTestResults" type="submitTestResultsType"/>
-<xs:element name="validateMetadata" type="validateMetadataType"/>
-<xs:element name="transmitResults" type="transmitResultsType"/>
 </xs:choice>
 </xs:group>
-<xs:group name="sequenceOnceOrdered_hasUserCountType">
-<xs:sequence>
-<xs:element name="multipleUsers" type="multipleUsersType"/>
-<xs:element name="singleUser" type="singleUserType"/>
-</xs:sequence>
-</xs:group>
-<xs:group name="sequenceOnceOrdered_touchInputCaptureTypeType">
-<xs:sequence>
-<xs:element name="captureStart" type="captureStartType"/>
-<xs:element name="touchEnd" type="touchEndType"/>
-</xs:sequence>
+<xs:group name="choiceAnyCount_anyType">
+<xs:choice>
+<xs:group ref="sharedChoice1Type"/>
+<xs:group ref="sharedChoice2Type"/>
+<xs:group ref="sharedChoice3Type"/>
+<xs:group ref="sharedChoice4Type"/>
+<xs:group ref="sharedChoice5Type"/>
+<xs:group ref="sharedChoice6Type"/>
+<xs:group ref="sharedChoice7Type"/>
+<xs:group ref="sharedChoice8Type"/>
+</xs:choice>
 </xs:group>
 <xs:group name="choiceAnyCount_dragDropTypeType">
 <xs:choice>
@@ -5735,164 +5752,81 @@
 <xs:element name="ondrop" type="ondropType"/>
 </xs:choice>
 </xs:group>
-<xs:group name="sequenceOnceOrdered_groupStimulusType">
-<xs:sequence>
-<xs:element name="groupNetwork" type="groupNetworkType"/>
-<xs:element name="endOfStimulus" type="endOfStimulusType"/>
-</xs:sequence>
+<xs:group name="choiceAnyCount_groupMemberActivityType">
+<xs:choice>
+<xs:element name="groupMemberActivity" type="groupMemberActivityType"/>
+</xs:choice>
+</xs:group>
+<xs:group name="choiceAnyCount_groupNetworkActionType">
+<xs:choice>
+<xs:group ref="sharedChoice1Type"/>
+<xs:group ref="sharedChoice2Type"/>
+<xs:group ref="sharedChoice3Type"/>
+<xs:group ref="sharedChoice4Type"/>
+<xs:group ref="sharedChoice7Type"/>
+<xs:group ref="sharedChoice8Type"/>
+</xs:choice>
+</xs:group>
+<xs:group name="choiceAnyCount_hasActionButtonsType">
+<xs:choice>
+<xs:group ref="sharedChoice3Type"/>
+</xs:choice>
+</xs:group>
+<xs:group name="choiceAnyCount_hasFrameRateTriggersType">
+<xs:choice>
+<xs:element name="addFrameTimeTrigger" type="addFrameTimeTriggerType"/>
+</xs:choice>
+</xs:group>
+<xs:group name="choiceAnyCount_isTimeCriticalType">
+<xs:choice>
+<xs:group ref="sharedChoice4Type"/>
+<xs:group ref="sharedChoice7Type"/>
+</xs:choice>
 </xs:group>
 <xs:group name="choiceAnyCount_noneType">
 <xs:choice>
 </xs:choice>
 </xs:group>
-<xs:group name="choiceAnyCount_hasActionButtonsType">
+<xs:group name="choiceAnyCount_stimulusActionType">
 <xs:choice>
-<xs:element name="actionButton" type="actionButtonType"/>
-<xs:element name="actionTokenButton" type="actionTokenButtonType"/>
+<xs:group ref="sharedChoice1Type"/>
+<xs:group ref="sharedChoice2Type"/>
+<xs:group ref="sharedChoice3Type"/>
+<xs:group ref="sharedChoice4Type"/>
+<xs:group ref="sharedChoice7Type"/>
+<xs:group ref="sharedChoice8Type"/>
+</xs:choice>
+</xs:group>
+<xs:group name="choiceAnyCount_svgGroupsLoadedType">
+<xs:choice>
+<xs:group ref="sharedChoice1Type"/>
+<xs:group ref="sharedChoice3Type"/>
+<xs:group ref="sharedChoice4Type"/>
+<xs:group ref="sharedChoice5Type"/>
+</xs:choice>
+</xs:group>
+<xs:group name="choiceAnyCount_touchInputStartTypeType">
+<xs:choice>
+<xs:group ref="sharedChoice1Type"/>
+<xs:group ref="sharedChoice2Type"/>
+<xs:group ref="sharedChoice3Type"/>
+<xs:group ref="sharedChoice4Type"/>
+<xs:group ref="sharedChoice6Type"/>
+<xs:group ref="sharedChoice7Type"/>
 </xs:choice>
 </xs:group>
 <xs:group name="presenterBaseTypeType">
 <xs:choice>
-<xs:element name="actionButton" type="actionButtonType"/>
-<xs:element name="actionFooterButton" type="actionFooterButtonType"/>
-<xs:element name="actionTokenButton" type="actionTokenButtonType"/>
-<xs:element name="activateRandomItem" type="activateRandomItemType"/>
-<xs:element name="addDebugWidgets" type="addDebugWidgetsType"/>
-<xs:element name="addKeyboardDebug" type="addKeyboardDebugType"/>
-<xs:element name="addKinTypeGui" type="addKinTypeGuiType"/>
-<xs:element name="addMediaTrigger" type="addMediaTriggerType"/>
-<xs:element name="addPadding" type="addPaddingType"/>
-<xs:element name="addRecorderDtmfTrigger" type="addRecorderDtmfTriggerType"/>
-<xs:element name="addRecorderLevelTrigger" type="addRecorderLevelTriggerType"/>
-<xs:element name="addTimerTrigger" type="addTimerTriggerType"/>
-<xs:element name="allMenuItems" type="allMenuItemsType"/>
-<xs:element name="allMetadataFields" type="allMetadataFieldsType"/>
-<xs:element name="audioButton" type="audioButtonType"/>
-<xs:element name="audioInputSelectWeb" type="audioInputSelectWebType"/>
-<xs:element name="backgroundImage" type="backgroundImageType"/>
-<xs:element name="bestScoreAboveThreshold" type="bestScoreAboveThresholdType"/>
-<xs:element name="cancelPauseAll" type="cancelPauseAllType"/>
-<xs:element name="cancelPauseTimers" type="cancelPauseTimersType"/>
-<xs:element name="centrePage" type="centrePageType"/>
-<xs:element name="clearCurrentScore" type="clearCurrentScoreType"/>
-<xs:element name="clearPage" type="clearPageType"/>
-<xs:element name="clearStimulusResponses" type="clearStimulusResponsesType"/>
-<xs:element name="clearTimer" type="clearTimerType"/>
-<xs:element name="column" type="columnType"/>
-<xs:element name="compareTimer" type="compareTimerType"/>
-<xs:element name="countdownLabel" type="countdownLabelType"/>
-<xs:element name="createUserButton" type="createUserButtonType"/>
-<xs:element name="disableButtonGroup" type="disableButtonGroupType"/>
-<xs:element name="displayCompletionCode" type="displayCompletionCodeType"/>
-<xs:element name="doLater" type="doLaterType"/>
-<xs:element name="dtmfTone" type="dtmfToneType"/>
-<xs:element name="editableKinEntitesDiagram" type="editableKinEntitesDiagramType"/>
-<xs:element name="enableButtonGroup" type="enableButtonGroupType"/>
-<xs:element name="eraseLocalStorageButton" type="eraseLocalStorageButtonType"/>
-<xs:element name="eraseLocalStorageOnWindowClosing" type="eraseLocalStorageOnWindowClosingType"/>
-<xs:element name="eraseUsersDataButton" type="eraseUsersDataButtonType"/>
-<xs:element name="evaluatePause" type="evaluatePauseType"/>
-<xs:element name="evaluateTokenText" type="evaluateTokenTextType"/>
-<xs:element name="existingUserCheck" type="existingUserCheckType"/>
-<xs:element name="generateCompletionCode" type="generateCompletionCodeType"/>
-<xs:element name="gotoNextPresenter" type="gotoNextPresenterType"/>
-<xs:element name="gotoPresenter" type="gotoPresenterType"/>
-<xs:element name="groupStimuli" type="groupStimuliType"/>
-<xs:element name="habituationParadigmListener" type="habituationParadigmListenerType"/>
-<xs:element name="hardwareTimeStamp" type="hardwareTimeStampType"/>
-<xs:element name="hasGetParameter" type="hasGetParameterType"/>
-<xs:element name="hasMetadataValue" type="hasMetadataValueType"/>
-<xs:element name="helpDialogue" type="helpDialogueType"/>
-<xs:element name="hideButtonGroup" type="hideButtonGroupType"/>
-<xs:element name="hotKeyInput" type="hotKeyInputType"/>
-<xs:element name="htmlText" type="htmlTextType"/>
-<xs:element name="htmlTokenText" type="htmlTokenTextType"/>
-<xs:element name="image" type="imageType"/>
-<xs:element name="kinTypeStringDiagram" type="kinTypeStringDiagramType"/>
-<xs:element name="loadKinTypeStringDiagram" type="loadKinTypeStringDiagramType"/>
-<xs:element name="loadSdCardStimulus" type="loadSdCardStimulusType"/>
-<xs:element name="loadStimulus" type="loadStimulusType"/>
-<xs:element name="loadStimulusPlugin" type="loadStimulusPluginType"/>
-<xs:element name="localStorageData" type="localStorageDataType"/>
-<xs:element name="logMediaTimeStamp" type="logMediaTimeStampType"/>
-<xs:element name="logTimeStamp" type="logTimeStampType"/>
-<xs:element name="logTimerValue" type="logTimerValueType"/>
-<xs:element name="logTokenText" type="logTokenTextType"/>
-<xs:element name="matchOnEvalTokens" type="matchOnEvalTokensType"/>
-<xs:element name="menuItem" type="menuItemType"/>
-<xs:element name="metadataField" type="metadataFieldType"/>
-<xs:element name="metadataFieldConnection" type="metadataFieldConnectionType"/>
-<xs:element name="metadataFieldDateTriggered" type="metadataFieldDateTriggeredType"/>
-<xs:element name="metadataFieldVisibilityDependant" type="metadataFieldVisibilityDependantType"/>
-<xs:element name="pause" type="pauseType"/>
-<xs:element name="pauseMedia" type="pauseMediaType"/>
-<xs:element name="plainText" type="plainTextType"/>
-<xs:element name="playMedia" type="playMediaType"/>
-<xs:element name="preloadAllStimuli" type="preloadAllStimuliType"/>
-<xs:element name="progressIndicator" type="progressIndicatorType"/>
-<xs:element name="randomMsPause" type="randomMsPauseType"/>
-<xs:element name="recorderToneInjection" type="recorderToneInjectionType"/>
-<xs:element name="redirectToUrl" type="redirectToUrlType"/>
-<xs:element name="regionAppend" type="regionAppendType"/>
-<xs:element name="regionClear" type="regionClearType"/>
-<xs:element name="regionReplace" type="regionReplaceType"/>
-<xs:element name="regionStyle" type="regionStyleType"/>
-<xs:element name="requestFocus" type="requestFocusType"/>
-<xs:element name="requestNotification" type="requestNotificationType"/>
-<xs:element name="resetStimulus" type="resetStimulusType"/>
-<xs:element name="resetTrigger" type="resetTriggerType"/>
-<xs:element name="rewindMedia" type="rewindMediaType"/>
-<xs:element name="row" type="rowType"/>
-<xs:element name="saveMetadataButton" type="saveMetadataButtonType"/>
-<xs:element name="scoreAboveThreshold" type="scoreAboveThresholdType"/>
-<xs:element name="scoreIncrement" type="scoreIncrementType"/>
-<xs:element name="scoreLabel" type="scoreLabelType"/>
-<xs:element name="selectLocaleMenu" type="selectLocaleMenuType"/>
-<xs:element name="selectUserMenu" type="selectUserMenuType"/>
-<xs:element name="sendAllData" type="sendAllDataType"/>
-<xs:element name="sendMetadata" type="sendMetadataType"/>
-<xs:element name="serverValueAssign" type="serverValueAssignType"/>
-<xs:element name="serverValueComplete" type="serverValueCompleteType"/>
-<xs:element name="setMetadataEvalTokens" type="setMetadataEvalTokensType"/>
-<xs:element name="setMetadataValue" type="setMetadataValueType"/>
-<xs:element name="showButtonGroup" type="showButtonGroupType"/>
-<xs:element name="showColourReport" type="showColourReportType"/>
-<xs:element name="showCurrentMs" type="showCurrentMsType"/>
-<xs:element name="showHtmlPopup" type="showHtmlPopupType"/>
-<xs:element name="startFrameRateTimer" type="startFrameRateTimerType"/>
-<xs:element name="startTimer" type="startTimerType"/>
-<xs:element name="stimuliValidation" type="stimuliValidationType"/>
-<xs:element name="stopStimulusStopwatch" type="stopStimulusStopwatchType"/>
-<xs:element name="styleButtonGroup" type="styleButtonGroupType"/>
-<xs:element name="submitTestResults" type="submitTestResultsType"/>
-<xs:element name="svgLoadGroups" type="svgLoadGroupsType"/>
-<xs:element name="switchUserIdButton" type="switchUserIdButtonType"/>
-<xs:element name="table" type="tableType"/>
-<xs:element name="targetButton" type="targetButtonType"/>
-<xs:element name="targetFooterButton" type="targetFooterButtonType"/>
-<xs:element name="timerLabel" type="timerLabelType"/>
-<xs:element name="totalScoreAboveThreshold" type="totalScoreAboveThresholdType"/>
-<xs:element name="transmitResults" type="transmitResultsType"/>
-<xs:element name="triggerDefinition" type="triggerDefinitionType"/>
-<xs:element name="triggerMatching" type="triggerMatchingType"/>
-<xs:element name="triggerRandom" type="triggerRandomType"/>
-<xs:element name="uploadUsersDataMenu" type="uploadUsersDataMenuType"/>
-<xs:element name="userInfo" type="userInfoType"/>
-<xs:element name="validateMetadata" type="validateMetadataType"/>
-<xs:element name="versionData" type="versionDataType"/>
-<xs:element name="videoInputSelectWeb" type="videoInputSelectWebType"/>
-<xs:element name="withStimuli" type="withStimuliType"/>
-<xs:element name="zeroStimulusStopwatch" type="zeroStimulusStopwatchType"/>
+<xs:group ref="sharedChoice3Type"/>
+<xs:group ref="sharedChoice1Type"/>
+<xs:group ref="sharedChoice4Type"/>
 </xs:choice>
 </xs:group>
-<xs:group name="sequenceOnceOrdered_hasMediaRecorderPlaybackType">
+<xs:group name="sequenceOnceOrdered_eachStimulusType">
 <xs:sequence>
-<xs:element name="onSuccess" type="onSuccessType"/>
-<xs:element name="onError" type="onErrorType"/>
-<xs:element name="mediaLoaded" type="mediaLoadedType"/>
-<xs:element name="mediaLoadFailed" type="mediaLoadFailedType"/>
-<xs:element name="mediaPlaybackStarted" type="mediaPlaybackStartedType"/>
-<xs:element name="mediaPlaybackComplete" type="mediaPlaybackCompleteType"/>
+<xs:element name="beforeStimulus" type="beforeStimulusType"/>
+<xs:element name="eachStimulus" type="eachStimulusType"/>
+<xs:element name="afterStimulus" type="afterStimulusType"/>
 </xs:sequence>
 </xs:group>
 <xs:group name="sequenceOnceOrdered_groupNetworkType">
@@ -5904,372 +5838,10 @@
 <xs:element name="groupPhaseListeners" type="groupPhaseListenersType"/>
 </xs:sequence>
 </xs:group>
-<xs:group name="sequenceOnceOrdered_hasMoreStimulusType">
+<xs:group name="sequenceOnceOrdered_groupStimulusType">
 <xs:sequence>
-<xs:element name="hasMoreStimulus" type="hasMoreStimulusType"/>
+<xs:element name="groupNetwork" type="groupNetworkType"/>
 <xs:element name="endOfStimulus" type="endOfStimulusType"/>
-</xs:sequence>
-</xs:group>
-<xs:group name="choiceAnyCount_svgGroupsLoadedType">
-<xs:choice>
-<xs:element name="htmlText" type="htmlTextType"/>
-<xs:element name="htmlTokenText" type="htmlTokenTextType"/>
-<xs:element name="evaluateTokenText" type="evaluateTokenTextType"/>
-<xs:element name="logTokenText" type="logTokenTextType"/>
-<xs:element name="plainText" type="plainTextType"/>
-<xs:element name="image" type="imageType"/>
-<xs:element name="menuItem" type="menuItemType"/>
-<xs:element name="withStimuli" type="withStimuliType"/>
-<xs:element name="groupStimuli" type="groupStimuliType"/>
-<xs:element name="loadStimulus" type="loadStimulusType"/>
-<xs:element name="loadStimulusPlugin" type="loadStimulusPluginType"/>
-<xs:element name="loadSdCardStimulus" type="loadSdCardStimulusType"/>
-<xs:element name="clearStimulusResponses" type="clearStimulusResponsesType"/>
-<xs:element name="targetButton" type="targetButtonType"/>
-<xs:element name="hotKeyInput" type="hotKeyInputType"/>
-<xs:element name="actionButton" type="actionButtonType"/>
-<xs:element name="actionTokenButton" type="actionTokenButtonType"/>
-<xs:element name="disableButtonGroup" type="disableButtonGroupType"/>
-<xs:element name="enableButtonGroup" type="enableButtonGroupType"/>
-<xs:element name="hideButtonGroup" type="hideButtonGroupType"/>
-<xs:element name="styleButtonGroup" type="styleButtonGroupType"/>
-<xs:element name="showButtonGroup" type="showButtonGroupType"/>
-<xs:element name="requestFocus" type="requestFocusType"/>
-<xs:element name="svgLoadGroups" type="svgLoadGroupsType"/>
-<xs:element name="svgGroupAdd" type="svgGroupAddType"/>
-<xs:element name="svgSetLabel" type="svgSetLabelType"/>
-<xs:element name="svgGroupShow" type="svgGroupShowType"/>
-<xs:element name="svgGroupAction" type="svgGroupActionType"/>
-<xs:element name="svgGroupMatching" type="svgGroupMatchingType"/>
-<xs:element name="targetFooterButton" type="targetFooterButtonType"/>
-<xs:element name="actionFooterButton" type="actionFooterButtonType"/>
-<xs:element name="addPadding" type="addPaddingType"/>
-<xs:element name="localStorageData" type="localStorageDataType"/>
-<xs:element name="stimuliValidation" type="stimuliValidationType"/>
-<xs:element name="addKeyboardDebug" type="addKeyboardDebugType"/>
-<xs:element name="uploadUsersDataMenu" type="uploadUsersDataMenuType"/>
-<xs:element name="addDebugWidgets" type="addDebugWidgetsType"/>
-<xs:element name="allMetadataFields" type="allMetadataFieldsType"/>
-<xs:element name="metadataField" type="metadataFieldType"/>
-<xs:element name="metadataFieldConnection" type="metadataFieldConnectionType"/>
-<xs:element name="metadataFieldVisibilityDependant" type="metadataFieldVisibilityDependantType"/>
-<xs:element name="metadataFieldDateTriggered" type="metadataFieldDateTriggeredType"/>
-<xs:element name="saveMetadataButton" type="saveMetadataButtonType"/>
-<xs:element name="createUserButton" type="createUserButtonType"/>
-<xs:element name="switchUserIdButton" type="switchUserIdButtonType"/>
-<xs:element name="selectUserMenu" type="selectUserMenuType"/>
-<xs:element name="selectLocaleMenu" type="selectLocaleMenuType"/>
-<xs:element name="eraseLocalStorageButton" type="eraseLocalStorageButtonType"/>
-<xs:element name="eraseUsersDataButton" type="eraseUsersDataButtonType"/>
-<xs:element name="showCurrentMs" type="showCurrentMsType"/>
-<xs:element name="serverValueAssign" type="serverValueAssignType"/>
-<xs:element name="serverValueComplete" type="serverValueCompleteType"/>
-<xs:element name="cancelPauseTimers" type="cancelPauseTimersType"/>
-<xs:element name="cancelPauseAll" type="cancelPauseAllType"/>
-<xs:element name="displayCompletionCode" type="displayCompletionCodeType"/>
-<xs:element name="generateCompletionCode" type="generateCompletionCodeType"/>
-<xs:element name="sendAllData" type="sendAllDataType"/>
-<xs:element name="sendMetadata" type="sendMetadataType"/>
-<xs:element name="redirectToUrl" type="redirectToUrlType"/>
-<xs:element name="eraseLocalStorageOnWindowClosing" type="eraseLocalStorageOnWindowClosingType"/>
-<xs:element name="centrePage" type="centrePageType"/>
-<xs:element name="clearPage" type="clearPageType"/>
-<xs:element name="backgroundImage" type="backgroundImageType"/>
-<xs:element name="allMenuItems" type="allMenuItemsType"/>
-<xs:element name="addKinTypeGui" type="addKinTypeGuiType"/>
-<xs:element name="hasGetParameter" type="hasGetParameterType"/>
-<xs:element name="hasMetadataValue" type="hasMetadataValueType"/>
-<xs:element name="setMetadataValue" type="setMetadataValueType"/>
-<xs:element name="matchOnEvalTokens" type="matchOnEvalTokensType"/>
-<xs:element name="progressIndicator" type="progressIndicatorType"/>
-<xs:element name="setMetadataEvalTokens" type="setMetadataEvalTokensType"/>
-<xs:element name="activateRandomItem" type="activateRandomItemType"/>
-<xs:element name="gotoPresenter" type="gotoPresenterType"/>
-<xs:element name="gotoNextPresenter" type="gotoNextPresenterType"/>
-<xs:element name="logTimeStamp" type="logTimeStampType"/>
-<xs:element name="zeroStimulusStopwatch" type="zeroStimulusStopwatchType"/>
-<xs:element name="stopStimulusStopwatch" type="stopStimulusStopwatchType"/>
-<xs:element name="hardwareTimeStamp" type="hardwareTimeStampType"/>
-<xs:element name="recorderToneInjection" type="recorderToneInjectionType"/>
-<xs:element name="dtmfTone" type="dtmfToneType"/>
-<xs:element name="audioButton" type="audioButtonType"/>
-<xs:element name="preloadAllStimuli" type="preloadAllStimuliType"/>
-<xs:element name="pause" type="pauseType"/>
-<xs:element name="doLater" type="doLaterType"/>
-<xs:element name="requestNotification" type="requestNotificationType"/>
-<xs:element name="startTimer" type="startTimerType"/>
-<xs:element name="compareTimer" type="compareTimerType"/>
-<xs:element name="clearTimer" type="clearTimerType"/>
-<xs:element name="logTimerValue" type="logTimerValueType"/>
-<xs:element name="timerLabel" type="timerLabelType"/>
-<xs:element name="randomMsPause" type="randomMsPauseType"/>
-<xs:element name="evaluatePause" type="evaluatePauseType"/>
-<xs:element name="addTimerTrigger" type="addTimerTriggerType"/>
-<xs:element name="startFrameRateTimer" type="startFrameRateTimerType"/>
-<xs:element name="addMediaTrigger" type="addMediaTriggerType"/>
-<xs:element name="addRecorderDtmfTrigger" type="addRecorderDtmfTriggerType"/>
-<xs:element name="addRecorderLevelTrigger" type="addRecorderLevelTriggerType"/>
-<xs:element name="triggerDefinition" type="triggerDefinitionType"/>
-<xs:element name="habituationParadigmListener" type="habituationParadigmListenerType"/>
-<xs:element name="triggerMatching" type="triggerMatchingType"/>
-<xs:element name="triggerRandom" type="triggerRandomType"/>
-<xs:element name="resetTrigger" type="resetTriggerType"/>
-<xs:element name="countdownLabel" type="countdownLabelType"/>
-<xs:element name="kinTypeStringDiagram" type="kinTypeStringDiagramType"/>
-<xs:element name="loadKinTypeStringDiagram" type="loadKinTypeStringDiagramType"/>
-<xs:element name="editableKinEntitesDiagram" type="editableKinEntitesDiagramType"/>
-<xs:element name="existingUserCheck" type="existingUserCheckType"/>
-<xs:element name="table" type="tableType"/>
-<xs:element name="row" type="rowType"/>
-<xs:element name="column" type="columnType"/>
-<xs:element name="regionAppend" type="regionAppendType"/>
-<xs:element name="regionStyle" type="regionStyleType"/>
-<xs:element name="regionReplace" type="regionReplaceType"/>
-<xs:element name="regionClear" type="regionClearType"/>
-<xs:element name="playMedia" type="playMediaType"/>
-<xs:element name="rewindMedia" type="rewindMediaType"/>
-<xs:element name="pauseMedia" type="pauseMediaType"/>
-<xs:element name="logMediaTimeStamp" type="logMediaTimeStampType"/>
-<xs:element name="audioInputSelectWeb" type="audioInputSelectWebType"/>
-<xs:element name="videoInputSelectWeb" type="videoInputSelectWebType"/>
-<xs:element name="showHtmlPopup" type="showHtmlPopupType"/>
-<xs:element name="helpDialogue" type="helpDialogueType"/>
-<xs:element name="userInfo" type="userInfoType"/>
-<xs:element name="versionData" type="versionDataType"/>
-<xs:element name="showColourReport" type="showColourReportType"/>
-<xs:element name="scoreLabel" type="scoreLabelType"/>
-<xs:element name="clearCurrentScore" type="clearCurrentScoreType"/>
-<xs:element name="scoreIncrement" type="scoreIncrementType"/>
-<xs:element name="bestScoreAboveThreshold" type="bestScoreAboveThresholdType"/>
-<xs:element name="totalScoreAboveThreshold" type="totalScoreAboveThresholdType"/>
-<xs:element name="scoreAboveThreshold" type="scoreAboveThresholdType"/>
-<xs:element name="resetStimulus" type="resetStimulusType"/>
-<xs:element name="submitTestResults" type="submitTestResultsType"/>
-<xs:element name="validateMetadata" type="validateMetadataType"/>
-<xs:element name="transmitResults" type="transmitResultsType"/>
-</xs:choice>
-</xs:group>
-<xs:group name="sequenceOnceOrdered_hasErrorTimerType">
-<xs:sequence>
-<xs:element name="onTimer" type="onTimerType"/>
-<xs:element name="onError" type="onErrorType"/>
-</xs:sequence>
-</xs:group>
-<xs:group name="choiceAnyCount_stimulusActionType">
-<xs:choice>
-<xs:element name="htmlText" type="htmlTextType"/>
-<xs:element name="htmlTokenText" type="htmlTokenTextType"/>
-<xs:element name="evaluateTokenText" type="evaluateTokenTextType"/>
-<xs:element name="logTokenText" type="logTokenTextType"/>
-<xs:element name="plainText" type="plainTextType"/>
-<xs:element name="image" type="imageType"/>
-<xs:element name="menuItem" type="menuItemType"/>
-<xs:element name="withStimuli" type="withStimuliType"/>
-<xs:element name="groupStimuli" type="groupStimuliType"/>
-<xs:element name="loadStimulus" type="loadStimulusType"/>
-<xs:element name="loadStimulusPlugin" type="loadStimulusPluginType"/>
-<xs:element name="withMatchingStimulus" type="withMatchingStimulusType"/>
-<xs:element name="loadSdCardStimulus" type="loadSdCardStimulusType"/>
-<xs:element name="currentStimulusHasTag" type="currentStimulusHasTagType"/>
-<xs:element name="clearStimulusResponses" type="clearStimulusResponsesType"/>
-<xs:element name="validateStimuliResponses" type="validateStimuliResponsesType"/>
-<xs:element name="stimulusExists" type="stimulusExistsType"/>
-<xs:element name="showStimuliReport" type="showStimuliReportType"/>
-<xs:element name="sendStimuliReport" type="sendStimuliReportType"/>
-<xs:element name="targetButton" type="targetButtonType"/>
-<xs:element name="hotKeyInput" type="hotKeyInputType"/>
-<xs:element name="actionButton" type="actionButtonType"/>
-<xs:element name="actionTokenButton" type="actionTokenButtonType"/>
-<xs:element name="disableButtonGroup" type="disableButtonGroupType"/>
-<xs:element name="enableButtonGroup" type="enableButtonGroupType"/>
-<xs:element name="hideButtonGroup" type="hideButtonGroupType"/>
-<xs:element name="styleButtonGroup" type="styleButtonGroupType"/>
-<xs:element name="showButtonGroup" type="showButtonGroupType"/>
-<xs:element name="requestFocus" type="requestFocusType"/>
-<xs:element name="svgLoadGroups" type="svgLoadGroupsType"/>
-<xs:element name="stimulusButton" type="stimulusButtonType"/>
-<xs:element name="stimulusSlider" type="stimulusSliderType"/>
-<xs:element name="touchInputCapture" type="touchInputCaptureType"/>
-<xs:element name="ratingButton" type="ratingButtonType"/>
-<xs:element name="ratingRadioButton" type="ratingRadioButtonType"/>
-<xs:element name="ratingCheckbox" type="ratingCheckboxType"/>
-<xs:element name="stimulusFreeText" type="stimulusFreeTextType"/>
-<xs:element name="stimulusRatingButton" type="stimulusRatingButtonType"/>
-<xs:element name="stimulusRatingRadio" type="stimulusRatingRadioType"/>
-<xs:element name="stimulusRatingCheckbox" type="stimulusRatingCheckboxType"/>
-<xs:element name="stimulusHasRatingOptions" type="stimulusHasRatingOptionsType"/>
-<xs:element name="clearStimulusResponse" type="clearStimulusResponseType"/>
-<xs:element name="stimulusHasResponse" type="stimulusHasResponseType"/>
-<xs:element name="setStimulusCodeResponse" type="setStimulusCodeResponseType"/>
-<xs:element name="addStimulusCodeResponseValidation" type="addStimulusCodeResponseValidationType"/>
-<xs:element name="ratingFooterButton" type="ratingFooterButtonType"/>
-<xs:element name="targetFooterButton" type="targetFooterButtonType"/>
-<xs:element name="actionFooterButton" type="actionFooterButtonType"/>
-<xs:element name="addPadding" type="addPaddingType"/>
-<xs:element name="localStorageData" type="localStorageDataType"/>
-<xs:element name="stimuliValidation" type="stimuliValidationType"/>
-<xs:element name="addKeyboardDebug" type="addKeyboardDebugType"/>
-<xs:element name="uploadUsersDataMenu" type="uploadUsersDataMenuType"/>
-<xs:element name="addDebugWidgets" type="addDebugWidgetsType"/>
-<xs:element name="allMetadataFields" type="allMetadataFieldsType"/>
-<xs:element name="metadataField" type="metadataFieldType"/>
-<xs:element name="stimulusMetadataField" type="stimulusMetadataFieldType"/>
-<xs:element name="metadataFieldConnection" type="metadataFieldConnectionType"/>
-<xs:element name="metadataFieldVisibilityDependant" type="metadataFieldVisibilityDependantType"/>
-<xs:element name="metadataFieldDateTriggered" type="metadataFieldDateTriggeredType"/>
-<xs:element name="saveMetadataButton" type="saveMetadataButtonType"/>
-<xs:element name="createUserButton" type="createUserButtonType"/>
-<xs:element name="switchUserIdButton" type="switchUserIdButtonType"/>
-<xs:element name="selectUserMenu" type="selectUserMenuType"/>
-<xs:element name="selectLocaleMenu" type="selectLocaleMenuType"/>
-<xs:element name="eraseLocalStorageButton" type="eraseLocalStorageButtonType"/>
-<xs:element name="eraseUsersDataButton" type="eraseUsersDataButtonType"/>
-<xs:element name="showCurrentMs" type="showCurrentMsType"/>
-<xs:element name="serverValueAssign" type="serverValueAssignType"/>
-<xs:element name="serverValueComplete" type="serverValueCompleteType"/>
-<xs:element name="cancelPauseTimers" type="cancelPauseTimersType"/>
-<xs:element name="cancelPauseAll" type="cancelPauseAllType"/>
-<xs:element name="showStimulusProgress" type="showStimulusProgressType"/>
-<xs:element name="displayCompletionCode" type="displayCompletionCodeType"/>
-<xs:element name="generateCompletionCode" type="generateCompletionCodeType"/>
-<xs:element name="sendAllData" type="sendAllDataType"/>
-<xs:element name="sendMetadata" type="sendMetadataType"/>
-<xs:element name="redirectToUrl" type="redirectToUrlType"/>
-<xs:element name="eraseLocalStorageOnWindowClosing" type="eraseLocalStorageOnWindowClosingType"/>
-<xs:element name="keepStimulus" type="keepStimulusType"/>
-<xs:element name="removeMatchingStimulus" type="removeMatchingStimulusType"/>
-<xs:element name="centrePage" type="centrePageType"/>
-<xs:element name="clearPage" type="clearPageType"/>
-<xs:element name="backgroundImage" type="backgroundImageType"/>
-<xs:element name="allMenuItems" type="allMenuItemsType"/>
-<xs:element name="prevStimulusButton" type="prevStimulusButtonType"/>
-<xs:element name="nextStimulusButton" type="nextStimulusButtonType"/>
-<xs:element name="nextStimulus" type="nextStimulusType"/>
-<xs:element name="prevStimulus" type="prevStimulusType"/>
-<xs:element name="nextMatchingStimulus" type="nextMatchingStimulusType"/>
-<xs:element name="addKinTypeGui" type="addKinTypeGuiType"/>
-<xs:element name="hasGetParameter" type="hasGetParameterType"/>
-<xs:element name="hasMetadataValue" type="hasMetadataValueType"/>
-<xs:element name="setMetadataValue" type="setMetadataValueType"/>
-<xs:element name="matchOnEvalTokens" type="matchOnEvalTokensType"/>
-<xs:element name="progressIndicator" type="progressIndicatorType"/>
-<xs:element name="setMetadataEvalTokens" type="setMetadataEvalTokensType"/>
-<xs:element name="activateRandomItem" type="activateRandomItemType"/>
-<xs:element name="gotoPresenter" type="gotoPresenterType"/>
-<xs:element name="gotoNextPresenter" type="gotoNextPresenterType"/>
-<xs:element name="logTimeStamp" type="logTimeStampType"/>
-<xs:element name="zeroStimulusStopwatch" type="zeroStimulusStopwatchType"/>
-<xs:element name="stopStimulusStopwatch" type="stopStimulusStopwatchType"/>
-<xs:element name="hardwareTimeStamp" type="hardwareTimeStampType"/>
-<xs:element name="recorderToneInjection" type="recorderToneInjectionType"/>
-<xs:element name="dtmfTone" type="dtmfToneType"/>
-<xs:element name="audioButton" type="audioButtonType"/>
-<xs:element name="preloadAllStimuli" type="preloadAllStimuliType"/>
-<xs:element name="showStimulus" type="showStimulusType"/>
-<xs:element name="showStimulusGrid" type="showStimulusGridType"/>
-<xs:element name="matchingStimulusGrid" type="matchingStimulusGridType"/>
-<xs:element name="pause" type="pauseType"/>
-<xs:element name="doLater" type="doLaterType"/>
-<xs:element name="requestNotification" type="requestNotificationType"/>
-<xs:element name="startTimer" type="startTimerType"/>
-<xs:element name="compareTimer" type="compareTimerType"/>
-<xs:element name="clearTimer" type="clearTimerType"/>
-<xs:element name="logTimerValue" type="logTimerValueType"/>
-<xs:element name="timerLabel" type="timerLabelType"/>
-<xs:element name="randomMsPause" type="randomMsPauseType"/>
-<xs:element name="evaluatePause" type="evaluatePauseType"/>
-<xs:element name="addTimerTrigger" type="addTimerTriggerType"/>
-<xs:element name="startFrameRateTimer" type="startFrameRateTimerType"/>
-<xs:element name="addMediaTrigger" type="addMediaTriggerType"/>
-<xs:element name="addRecorderDtmfTrigger" type="addRecorderDtmfTriggerType"/>
-<xs:element name="addRecorderLevelTrigger" type="addRecorderLevelTriggerType"/>
-<xs:element name="triggerDefinition" type="triggerDefinitionType"/>
-<xs:element name="habituationParadigmListener" type="habituationParadigmListenerType"/>
-<xs:element name="triggerMatching" type="triggerMatchingType"/>
-<xs:element name="triggerRandom" type="triggerRandomType"/>
-<xs:element name="resetTrigger" type="resetTriggerType"/>
-<xs:element name="countdownLabel" type="countdownLabelType"/>
-<xs:element name="stimulusPause" type="stimulusPauseType"/>
-<xs:element name="stimulusLabel" type="stimulusLabelType"/>
-<xs:element name="kinTypeStringDiagram" type="kinTypeStringDiagramType"/>
-<xs:element name="loadKinTypeStringDiagram" type="loadKinTypeStringDiagramType"/>
-<xs:element name="editableKinEntitesDiagram" type="editableKinEntitesDiagramType"/>
-<xs:element name="existingUserCheck" type="existingUserCheckType"/>
-<xs:element name="table" type="tableType"/>
-<xs:element name="row" type="rowType"/>
-<xs:element name="column" type="columnType"/>
-<xs:element name="regionAppend" type="regionAppendType"/>
-<xs:element name="regionStyle" type="regionStyleType"/>
-<xs:element name="regionCodeStyle" type="regionCodeStyleType"/>
-<xs:element name="regionReplace" type="regionReplaceType"/>
-<xs:element name="regionClear" type="regionClearType"/>
-<xs:element name="regionDragDrop" type="regionDragDropType"/>
-<xs:element name="stimulusPresent" type="stimulusPresentType"/>
-<xs:element name="stimulusImage" type="stimulusImageType"/>
-<xs:element name="stimulusCodeImage" type="stimulusCodeImageType"/>
-<xs:element name="stimulusCodeImageButton" type="stimulusCodeImageButtonType"/>
-<xs:element name="stimulusCodeVideo" type="stimulusCodeVideoType"/>
-<xs:element name="stimulusVideo" type="stimulusVideoType"/>
-<xs:element name="stimulusCodeAudio" type="stimulusCodeAudioType"/>
-<xs:element name="stimulusAudio" type="stimulusAudioType"/>
-<xs:element name="playMedia" type="playMediaType"/>
-<xs:element name="rewindMedia" type="rewindMediaType"/>
-<xs:element name="pauseMedia" type="pauseMediaType"/>
-<xs:element name="logMediaTimeStamp" type="logMediaTimeStampType"/>
-<xs:element name="stimulusImageCapture" type="stimulusImageCaptureType"/>
-<xs:element name="VideoPanel" type="VideoPanelType"/>
-<xs:element name="AnnotationTimelinePanel" type="AnnotationTimelinePanelType"/>
-<xs:element name="audioInputSelectWeb" type="audioInputSelectWebType"/>
-<xs:element name="videoInputSelectWeb" type="videoInputSelectWebType"/>
-<xs:element name="startAudioRecorderWeb" type="startAudioRecorderWebType"/>
-<xs:element name="startAudioRecorderApp" type="startAudioRecorderAppType"/>
-<xs:element name="stopAudioRecorder" type="stopAudioRecorderType"/>
-<xs:element name="startAudioRecorderTag" type="startAudioRecorderTagType"/>
-<xs:element name="endAudioRecorderTag" type="endAudioRecorderTagType"/>
-<xs:element name="showHtmlPopup" type="showHtmlPopupType"/>
-<xs:element name="helpDialogue" type="helpDialogueType"/>
-<xs:element name="userInfo" type="userInfoType"/>
-<xs:element name="versionData" type="versionDataType"/>
-<xs:element name="showColourReport" type="showColourReportType"/>
-<xs:element name="groupMemberCodeLabel" type="groupMemberCodeLabelType"/>
-<xs:element name="groupMemberLabel" type="groupMemberLabelType"/>
-<xs:element name="groupMessageLabel" type="groupMessageLabelType"/>
-<xs:element name="groupResponseStimulusImage" type="groupResponseStimulusImageType"/>
-<xs:element name="groupResponseFeedback" type="groupResponseFeedbackType"/>
-<xs:element name="groupScoreLabel" type="groupScoreLabelType"/>
-<xs:element name="groupChannelScoreLabel" type="groupChannelScoreLabelType"/>
-<xs:element name="scoreLabel" type="scoreLabelType"/>
-<xs:element name="submitGroupEvent" type="submitGroupEventType"/>
-<xs:element name="sendGroupMessageButton" type="sendGroupMessageButtonType"/>
-<xs:element name="sendGroupMessage" type="sendGroupMessageType"/>
-<xs:element name="sendGroupStoredMessage" type="sendGroupStoredMessageType"/>
-<xs:element name="streamGroupCanvas" type="streamGroupCanvasType"/>
-<xs:element name="streamGroupCamera" type="streamGroupCameraType"/>
-<xs:element name="streamRecordStart" type="streamRecordStartType"/>
-<xs:element name="streamRecordStop" type="streamRecordStopType"/>
-<xs:element name="sendGroupTokenMessage" type="sendGroupTokenMessageType"/>
-<xs:element name="clearCurrentScore" type="clearCurrentScoreType"/>
-<xs:element name="scoreIncrement" type="scoreIncrementType"/>
-<xs:element name="bestScoreAboveThreshold" type="bestScoreAboveThresholdType"/>
-<xs:element name="totalScoreAboveThreshold" type="totalScoreAboveThresholdType"/>
-<xs:element name="scoreAboveThreshold" type="scoreAboveThresholdType"/>
-<xs:element name="resetStimulus" type="resetStimulusType"/>
-<xs:element name="submitTestResults" type="submitTestResultsType"/>
-<xs:element name="validateMetadata" type="validateMetadataType"/>
-<xs:element name="transmitResults" type="transmitResultsType"/>
-</xs:choice>
-</xs:group>
-<xs:group name="sequenceOnceOrdered_hasMediaLoadingType">
-<xs:sequence>
-<xs:element name="mediaLoaded" type="mediaLoadedType"/>
-<xs:element name="mediaLoadFailed" type="mediaLoadFailedType"/>
-</xs:sequence>
-</xs:group>
-<xs:group name="sequenceOnceOrdered_eachStimulusType">
-<xs:sequence>
-<xs:element name="beforeStimulus" type="beforeStimulusType"/>
-<xs:element name="eachStimulus" type="eachStimulusType"/>
-<xs:element name="afterStimulus" type="afterStimulusType"/>
 </xs:sequence>
 </xs:group>
 <xs:group name="sequenceOnceOrdered_hasCorrectIncorrectType">
@@ -6278,230 +5850,42 @@
 <xs:element name="responseIncorrect" type="responseIncorrectType"/>
 </xs:sequence>
 </xs:group>
-<xs:group name="choiceAnyCount_anyType">
-<xs:choice>
-<xs:element name="htmlText" type="htmlTextType"/>
-<xs:element name="htmlTokenText" type="htmlTokenTextType"/>
-<xs:element name="evaluateTokenText" type="evaluateTokenTextType"/>
-<xs:element name="logTokenText" type="logTokenTextType"/>
-<xs:element name="plainText" type="plainTextType"/>
-<xs:element name="image" type="imageType"/>
-<xs:element name="menuItem" type="menuItemType"/>
-<xs:element name="withStimuli" type="withStimuliType"/>
-<xs:element name="groupStimuli" type="groupStimuliType"/>
-<xs:element name="loadStimulus" type="loadStimulusType"/>
-<xs:element name="loadStimulusPlugin" type="loadStimulusPluginType"/>
-<xs:element name="withMatchingStimulus" type="withMatchingStimulusType"/>
-<xs:element name="loadSdCardStimulus" type="loadSdCardStimulusType"/>
-<xs:element name="currentStimulusHasTag" type="currentStimulusHasTagType"/>
-<xs:element name="clearStimulusResponses" type="clearStimulusResponsesType"/>
-<xs:element name="validateStimuliResponses" type="validateStimuliResponsesType"/>
-<xs:element name="stimulusExists" type="stimulusExistsType"/>
-<xs:element name="showStimuliReport" type="showStimuliReportType"/>
-<xs:element name="sendStimuliReport" type="sendStimuliReportType"/>
-<xs:element name="targetButton" type="targetButtonType"/>
-<xs:element name="hotKeyInput" type="hotKeyInputType"/>
-<xs:element name="actionButton" type="actionButtonType"/>
-<xs:element name="actionTokenButton" type="actionTokenButtonType"/>
-<xs:element name="disableButtonGroup" type="disableButtonGroupType"/>
-<xs:element name="enableButtonGroup" type="enableButtonGroupType"/>
-<xs:element name="hideButtonGroup" type="hideButtonGroupType"/>
-<xs:element name="styleButtonGroup" type="styleButtonGroupType"/>
-<xs:element name="showButtonGroup" type="showButtonGroupType"/>
-<xs:element name="requestFocus" type="requestFocusType"/>
-<xs:element name="svgLoadGroups" type="svgLoadGroupsType"/>
-<xs:element name="svgGroupAdd" type="svgGroupAddType"/>
-<xs:element name="svgSetLabel" type="svgSetLabelType"/>
-<xs:element name="svgGroupShow" type="svgGroupShowType"/>
-<xs:element name="svgGroupAction" type="svgGroupActionType"/>
-<xs:element name="svgGroupMatching" type="svgGroupMatchingType"/>
-<xs:element name="stimulusButton" type="stimulusButtonType"/>
-<xs:element name="stimulusSlider" type="stimulusSliderType"/>
-<xs:element name="touchInputLabelButton" type="touchInputLabelButtonType"/>
-<xs:element name="touchInputImageButton" type="touchInputImageButtonType"/>
-<xs:element name="touchInputVideoButton" type="touchInputVideoButtonType"/>
-<xs:element name="touchInputCapture" type="touchInputCaptureType"/>
-<xs:element name="touchInputStop" type="touchInputStopType"/>
-<xs:element name="ratingButton" type="ratingButtonType"/>
-<xs:element name="ratingRadioButton" type="ratingRadioButtonType"/>
-<xs:element name="ratingCheckbox" type="ratingCheckboxType"/>
-<xs:element name="stimulusFreeText" type="stimulusFreeTextType"/>
-<xs:element name="stimulusRatingButton" type="stimulusRatingButtonType"/>
-<xs:element name="stimulusRatingRadio" type="stimulusRatingRadioType"/>
-<xs:element name="stimulusRatingCheckbox" type="stimulusRatingCheckboxType"/>
-<xs:element name="stimulusHasRatingOptions" type="stimulusHasRatingOptionsType"/>
-<xs:element name="clearStimulusResponse" type="clearStimulusResponseType"/>
-<xs:element name="stimulusHasResponse" type="stimulusHasResponseType"/>
-<xs:element name="setStimulusCodeResponse" type="setStimulusCodeResponseType"/>
-<xs:element name="addStimulusCodeResponseValidation" type="addStimulusCodeResponseValidationType"/>
-<xs:element name="ratingFooterButton" type="ratingFooterButtonType"/>
-<xs:element name="targetFooterButton" type="targetFooterButtonType"/>
-<xs:element name="actionFooterButton" type="actionFooterButtonType"/>
-<xs:element name="addPadding" type="addPaddingType"/>
-<xs:element name="localStorageData" type="localStorageDataType"/>
-<xs:element name="stimuliValidation" type="stimuliValidationType"/>
-<xs:element name="addKeyboardDebug" type="addKeyboardDebugType"/>
-<xs:element name="uploadUsersDataMenu" type="uploadUsersDataMenuType"/>
-<xs:element name="addDebugWidgets" type="addDebugWidgetsType"/>
-<xs:element name="allMetadataFields" type="allMetadataFieldsType"/>
-<xs:element name="metadataField" type="metadataFieldType"/>
-<xs:element name="stimulusMetadataField" type="stimulusMetadataFieldType"/>
-<xs:element name="metadataFieldConnection" type="metadataFieldConnectionType"/>
-<xs:element name="metadataFieldVisibilityDependant" type="metadataFieldVisibilityDependantType"/>
-<xs:element name="metadataFieldDateTriggered" type="metadataFieldDateTriggeredType"/>
-<xs:element name="saveMetadataButton" type="saveMetadataButtonType"/>
-<xs:element name="createUserButton" type="createUserButtonType"/>
-<xs:element name="switchUserIdButton" type="switchUserIdButtonType"/>
-<xs:element name="selectUserMenu" type="selectUserMenuType"/>
-<xs:element name="selectLocaleMenu" type="selectLocaleMenuType"/>
-<xs:element name="eraseLocalStorageButton" type="eraseLocalStorageButtonType"/>
-<xs:element name="eraseUsersDataButton" type="eraseUsersDataButtonType"/>
-<xs:element name="showCurrentMs" type="showCurrentMsType"/>
-<xs:element name="serverValueAssign" type="serverValueAssignType"/>
-<xs:element name="serverValueComplete" type="serverValueCompleteType"/>
-<xs:element name="cancelPauseTimers" type="cancelPauseTimersType"/>
-<xs:element name="cancelPauseAll" type="cancelPauseAllType"/>
-<xs:element name="showStimulusProgress" type="showStimulusProgressType"/>
-<xs:element name="displayCompletionCode" type="displayCompletionCodeType"/>
-<xs:element name="generateCompletionCode" type="generateCompletionCodeType"/>
-<xs:element name="sendAllData" type="sendAllDataType"/>
-<xs:element name="sendMetadata" type="sendMetadataType"/>
-<xs:element name="redirectToUrl" type="redirectToUrlType"/>
-<xs:element name="eraseLocalStorageOnWindowClosing" type="eraseLocalStorageOnWindowClosingType"/>
-<xs:element name="keepStimulus" type="keepStimulusType"/>
-<xs:element name="removeMatchingStimulus" type="removeMatchingStimulusType"/>
-<xs:element name="centrePage" type="centrePageType"/>
-<xs:element name="clearPage" type="clearPageType"/>
-<xs:element name="backgroundImage" type="backgroundImageType"/>
-<xs:element name="allMenuItems" type="allMenuItemsType"/>
-<xs:element name="prevStimulusButton" type="prevStimulusButtonType"/>
-<xs:element name="nextStimulusButton" type="nextStimulusButtonType"/>
-<xs:element name="nextStimulus" type="nextStimulusType"/>
-<xs:element name="prevStimulus" type="prevStimulusType"/>
-<xs:element name="nextMatchingStimulus" type="nextMatchingStimulusType"/>
-<xs:element name="addKinTypeGui" type="addKinTypeGuiType"/>
-<xs:element name="hasGetParameter" type="hasGetParameterType"/>
-<xs:element name="hasMetadataValue" type="hasMetadataValueType"/>
-<xs:element name="setMetadataValue" type="setMetadataValueType"/>
-<xs:element name="matchOnEvalTokens" type="matchOnEvalTokensType"/>
-<xs:element name="progressIndicator" type="progressIndicatorType"/>
-<xs:element name="setMetadataEvalTokens" type="setMetadataEvalTokensType"/>
-<xs:element name="activateRandomItem" type="activateRandomItemType"/>
-<xs:element name="gotoPresenter" type="gotoPresenterType"/>
-<xs:element name="gotoNextPresenter" type="gotoNextPresenterType"/>
-<xs:element name="logTimeStamp" type="logTimeStampType"/>
-<xs:element name="zeroStimulusStopwatch" type="zeroStimulusStopwatchType"/>
-<xs:element name="stopStimulusStopwatch" type="stopStimulusStopwatchType"/>
-<xs:element name="hardwareTimeStamp" type="hardwareTimeStampType"/>
-<xs:element name="recorderToneInjection" type="recorderToneInjectionType"/>
-<xs:element name="dtmfTone" type="dtmfToneType"/>
-<xs:element name="audioButton" type="audioButtonType"/>
-<xs:element name="preloadAllStimuli" type="preloadAllStimuliType"/>
-<xs:element name="showStimulus" type="showStimulusType"/>
-<xs:element name="showStimulusGrid" type="showStimulusGridType"/>
-<xs:element name="matchingStimulusGrid" type="matchingStimulusGridType"/>
-<xs:element name="pause" type="pauseType"/>
-<xs:element name="doLater" type="doLaterType"/>
-<xs:element name="requestNotification" type="requestNotificationType"/>
-<xs:element name="startTimer" type="startTimerType"/>
-<xs:element name="compareTimer" type="compareTimerType"/>
-<xs:element name="clearTimer" type="clearTimerType"/>
-<xs:element name="logTimerValue" type="logTimerValueType"/>
-<xs:element name="timerLabel" type="timerLabelType"/>
-<xs:element name="randomMsPause" type="randomMsPauseType"/>
-<xs:element name="evaluatePause" type="evaluatePauseType"/>
-<xs:element name="addTimerTrigger" type="addTimerTriggerType"/>
-<xs:element name="startFrameRateTimer" type="startFrameRateTimerType"/>
-<xs:element name="addMediaTrigger" type="addMediaTriggerType"/>
-<xs:element name="addRecorderDtmfTrigger" type="addRecorderDtmfTriggerType"/>
-<xs:element name="addRecorderLevelTrigger" type="addRecorderLevelTriggerType"/>
-<xs:element name="triggerDefinition" type="triggerDefinitionType"/>
-<xs:element name="habituationParadigmListener" type="habituationParadigmListenerType"/>
-<xs:element name="triggerMatching" type="triggerMatchingType"/>
-<xs:element name="triggerRandom" type="triggerRandomType"/>
-<xs:element name="resetTrigger" type="resetTriggerType"/>
-<xs:element name="countdownLabel" type="countdownLabelType"/>
-<xs:element name="stimulusPause" type="stimulusPauseType"/>
-<xs:element name="stimulusLabel" type="stimulusLabelType"/>
-<xs:element name="kinTypeStringDiagram" type="kinTypeStringDiagramType"/>
-<xs:element name="loadKinTypeStringDiagram" type="loadKinTypeStringDiagramType"/>
-<xs:element name="editableKinEntitesDiagram" type="editableKinEntitesDiagramType"/>
-<xs:element name="existingUserCheck" type="existingUserCheckType"/>
-<xs:element name="table" type="tableType"/>
-<xs:element name="row" type="rowType"/>
-<xs:element name="column" type="columnType"/>
-<xs:element name="regionAppend" type="regionAppendType"/>
-<xs:element name="regionStyle" type="regionStyleType"/>
-<xs:element name="regionCodeStyle" type="regionCodeStyleType"/>
-<xs:element name="regionReplace" type="regionReplaceType"/>
-<xs:element name="regionClear" type="regionClearType"/>
-<xs:element name="regionDragDrop" type="regionDragDropType"/>
-<xs:element name="stimulusPresent" type="stimulusPresentType"/>
-<xs:element name="stimulusImage" type="stimulusImageType"/>
-<xs:element name="stimulusCodeImage" type="stimulusCodeImageType"/>
-<xs:element name="stimulusCodeImageButton" type="stimulusCodeImageButtonType"/>
-<xs:element name="stimulusCodeVideo" type="stimulusCodeVideoType"/>
-<xs:element name="stimulusVideo" type="stimulusVideoType"/>
-<xs:element name="stimulusCodeAudio" type="stimulusCodeAudioType"/>
-<xs:element name="stimulusAudio" type="stimulusAudioType"/>
-<xs:element name="playMedia" type="playMediaType"/>
-<xs:element name="rewindMedia" type="rewindMediaType"/>
-<xs:element name="pauseMedia" type="pauseMediaType"/>
-<xs:element name="logMediaTimeStamp" type="logMediaTimeStampType"/>
-<xs:element name="stimulusImageCapture" type="stimulusImageCaptureType"/>
-<xs:element name="VideoPanel" type="VideoPanelType"/>
-<xs:element name="AnnotationTimelinePanel" type="AnnotationTimelinePanelType"/>
-<xs:element name="audioInputSelectWeb" type="audioInputSelectWebType"/>
-<xs:element name="videoInputSelectWeb" type="videoInputSelectWebType"/>
-<xs:element name="startAudioRecorderWeb" type="startAudioRecorderWebType"/>
-<xs:element name="startAudioRecorderApp" type="startAudioRecorderAppType"/>
-<xs:element name="stopAudioRecorder" type="stopAudioRecorderType"/>
-<xs:element name="startAudioRecorderTag" type="startAudioRecorderTagType"/>
-<xs:element name="endAudioRecorderTag" type="endAudioRecorderTagType"/>
-<xs:element name="showHtmlPopup" type="showHtmlPopupType"/>
-<xs:element name="helpDialogue" type="helpDialogueType"/>
-<xs:element name="userInfo" type="userInfoType"/>
-<xs:element name="versionData" type="versionDataType"/>
-<xs:element name="showColourReport" type="showColourReportType"/>
-<xs:element name="groupMemberCodeLabel" type="groupMemberCodeLabelType"/>
-<xs:element name="groupMemberLabel" type="groupMemberLabelType"/>
-<xs:element name="groupMessageLabel" type="groupMessageLabelType"/>
-<xs:element name="groupResponseStimulusImage" type="groupResponseStimulusImageType"/>
-<xs:element name="groupResponseFeedback" type="groupResponseFeedbackType"/>
-<xs:element name="groupScoreLabel" type="groupScoreLabelType"/>
-<xs:element name="groupChannelScoreLabel" type="groupChannelScoreLabelType"/>
-<xs:element name="scoreLabel" type="scoreLabelType"/>
-<xs:element name="submitGroupEvent" type="submitGroupEventType"/>
-<xs:element name="sendGroupMessageButton" type="sendGroupMessageButtonType"/>
-<xs:element name="sendGroupMessage" type="sendGroupMessageType"/>
-<xs:element name="sendGroupStoredMessage" type="sendGroupStoredMessageType"/>
-<xs:element name="streamGroupCanvas" type="streamGroupCanvasType"/>
-<xs:element name="streamGroupCamera" type="streamGroupCameraType"/>
-<xs:element name="streamRecordStart" type="streamRecordStartType"/>
-<xs:element name="streamRecordStop" type="streamRecordStopType"/>
-<xs:element name="sendGroupTokenMessage" type="sendGroupTokenMessageType"/>
-<xs:element name="clearCurrentScore" type="clearCurrentScoreType"/>
-<xs:element name="scoreIncrement" type="scoreIncrementType"/>
-<xs:element name="bestScoreAboveThreshold" type="bestScoreAboveThresholdType"/>
-<xs:element name="totalScoreAboveThreshold" type="totalScoreAboveThresholdType"/>
-<xs:element name="scoreAboveThreshold" type="scoreAboveThresholdType"/>
-<xs:element name="resetStimulus" type="resetStimulusType"/>
-<xs:element name="submitTestResults" type="submitTestResultsType"/>
-<xs:element name="validateMetadata" type="validateMetadataType"/>
-<xs:element name="transmitResults" type="transmitResultsType"/>
-</xs:choice>
-</xs:group>
-<xs:group name="sequenceOnceOrdered_hasTrueFalseErrorConditionType">
+<xs:group name="sequenceOnceOrdered_hasErrorSuccessType">
 <xs:sequence>
-<xs:element name="conditionTrue" type="conditionTrueType"/>
-<xs:element name="conditionFalse" type="conditionFalseType"/>
+<xs:element name="onSuccess" type="onSuccessType"/>
 <xs:element name="onError" type="onErrorType"/>
 </xs:sequence>
 </xs:group>
-<xs:group name="choiceAnyCount_hasFrameRateTriggersType">
-<xs:choice>
-<xs:element name="addFrameTimeTrigger" type="addFrameTimeTriggerType"/>
-</xs:choice>
+<xs:group name="sequenceOnceOrdered_hasErrorTimeCriticalType">
+<xs:sequence>
+<xs:element name="onTime" type="onTimeType"/>
+<xs:element name="onError" type="onErrorType"/>
+</xs:sequence>
+</xs:group>
+<xs:group name="sequenceOnceOrdered_hasErrorTimerType">
+<xs:sequence>
+<xs:element name="onTimer" type="onTimerType"/>
+<xs:element name="onError" type="onErrorType"/>
+</xs:sequence>
+</xs:group>
+<xs:group name="sequenceOnceOrdered_hasKeyInputsConditionType">
+<xs:sequence>
+<xs:element name="onKeyUp" type="onKeyUpType"/>
+<xs:element name="onKeyDown" type="onKeyDownType"/>
+</xs:sequence>
+</xs:group>
+<xs:group name="sequenceOnceOrdered_hasMediaLoadingType">
+<xs:sequence>
+<xs:element name="mediaLoaded" type="mediaLoadedType"/>
+<xs:element name="mediaLoadFailed" type="mediaLoadFailedType"/>
+</xs:sequence>
+</xs:group>
+<xs:group name="sequenceOnceOrdered_hasMediaLoadingButtonType">
+<xs:sequence>
+<xs:element name="mediaLoaded" type="mediaLoadedType"/>
+<xs:element name="mediaLoadFailed" type="mediaLoadFailedType"/>
+<xs:element name="onActivate" type="onActivateType"/>
+</xs:sequence>
 </xs:group>
 <xs:group name="sequenceOnceOrdered_hasMediaPlaybackType">
 <xs:sequence>
@@ -6511,10 +5895,28 @@
 <xs:element name="mediaPlaybackComplete" type="mediaPlaybackCompleteType"/>
 </xs:sequence>
 </xs:group>
-<xs:group name="sequenceOnceOrdered_hasErrorSuccessType">
+<xs:group name="sequenceOnceOrdered_hasMediaRecorderPlaybackType">
 <xs:sequence>
 <xs:element name="onSuccess" type="onSuccessType"/>
 <xs:element name="onError" type="onErrorType"/>
+<xs:element name="mediaLoaded" type="mediaLoadedType"/>
+<xs:element name="mediaLoadFailed" type="mediaLoadFailedType"/>
+<xs:element name="mediaPlaybackStarted" type="mediaPlaybackStartedType"/>
+<xs:element name="mediaPlaybackComplete" type="mediaPlaybackCompleteType"/>
+</xs:sequence>
+</xs:group>
+<xs:group name="sequenceOnceOrdered_hasMetadataErrorSuccessType">
+<xs:sequence>
+<xs:element name="onSuccess" type="onSuccessType"/>
+<xs:element name="onValidationError" type="onValidationErrorType"/>
+<xs:element name="onNetworkError" type="onNetworkErrorType"/>
+<xs:element name="dataAgreementError" type="dataAgreementErrorType"/>
+</xs:sequence>
+</xs:group>
+<xs:group name="sequenceOnceOrdered_hasMoreStimulusType">
+<xs:sequence>
+<xs:element name="hasMoreStimulus" type="hasMoreStimulusType"/>
+<xs:element name="endOfStimulus" type="endOfStimulusType"/>
 </xs:sequence>
 </xs:group>
 <xs:group name="sequenceOnceOrdered_hasThresholdType">
@@ -6529,236 +5931,23 @@
 <xs:element name="conditionFalse" type="conditionFalseType"/>
 </xs:sequence>
 </xs:group>
-<xs:group name="choiceAnyCount_touchInputStartTypeType">
-<xs:choice>
-<xs:element name="htmlText" type="htmlTextType"/>
-<xs:element name="htmlTokenText" type="htmlTokenTextType"/>
-<xs:element name="evaluateTokenText" type="evaluateTokenTextType"/>
-<xs:element name="logTokenText" type="logTokenTextType"/>
-<xs:element name="plainText" type="plainTextType"/>
-<xs:element name="image" type="imageType"/>
-<xs:element name="menuItem" type="menuItemType"/>
-<xs:element name="withStimuli" type="withStimuliType"/>
-<xs:element name="groupStimuli" type="groupStimuliType"/>
-<xs:element name="loadStimulus" type="loadStimulusType"/>
-<xs:element name="loadStimulusPlugin" type="loadStimulusPluginType"/>
-<xs:element name="withMatchingStimulus" type="withMatchingStimulusType"/>
-<xs:element name="loadSdCardStimulus" type="loadSdCardStimulusType"/>
-<xs:element name="currentStimulusHasTag" type="currentStimulusHasTagType"/>
-<xs:element name="clearStimulusResponses" type="clearStimulusResponsesType"/>
-<xs:element name="validateStimuliResponses" type="validateStimuliResponsesType"/>
-<xs:element name="stimulusExists" type="stimulusExistsType"/>
-<xs:element name="showStimuliReport" type="showStimuliReportType"/>
-<xs:element name="sendStimuliReport" type="sendStimuliReportType"/>
-<xs:element name="targetButton" type="targetButtonType"/>
-<xs:element name="hotKeyInput" type="hotKeyInputType"/>
-<xs:element name="actionButton" type="actionButtonType"/>
-<xs:element name="actionTokenButton" type="actionTokenButtonType"/>
-<xs:element name="disableButtonGroup" type="disableButtonGroupType"/>
-<xs:element name="enableButtonGroup" type="enableButtonGroupType"/>
-<xs:element name="hideButtonGroup" type="hideButtonGroupType"/>
-<xs:element name="styleButtonGroup" type="styleButtonGroupType"/>
-<xs:element name="showButtonGroup" type="showButtonGroupType"/>
-<xs:element name="requestFocus" type="requestFocusType"/>
-<xs:element name="svgLoadGroups" type="svgLoadGroupsType"/>
-<xs:element name="stimulusButton" type="stimulusButtonType"/>
-<xs:element name="stimulusSlider" type="stimulusSliderType"/>
-<xs:element name="touchInputLabelButton" type="touchInputLabelButtonType"/>
-<xs:element name="touchInputImageButton" type="touchInputImageButtonType"/>
-<xs:element name="touchInputVideoButton" type="touchInputVideoButtonType"/>
-<xs:element name="touchInputCapture" type="touchInputCaptureType"/>
-<xs:element name="touchInputStop" type="touchInputStopType"/>
-<xs:element name="ratingButton" type="ratingButtonType"/>
-<xs:element name="ratingRadioButton" type="ratingRadioButtonType"/>
-<xs:element name="ratingCheckbox" type="ratingCheckboxType"/>
-<xs:element name="stimulusFreeText" type="stimulusFreeTextType"/>
-<xs:element name="stimulusRatingButton" type="stimulusRatingButtonType"/>
-<xs:element name="stimulusRatingRadio" type="stimulusRatingRadioType"/>
-<xs:element name="stimulusRatingCheckbox" type="stimulusRatingCheckboxType"/>
-<xs:element name="stimulusHasRatingOptions" type="stimulusHasRatingOptionsType"/>
-<xs:element name="clearStimulusResponse" type="clearStimulusResponseType"/>
-<xs:element name="stimulusHasResponse" type="stimulusHasResponseType"/>
-<xs:element name="setStimulusCodeResponse" type="setStimulusCodeResponseType"/>
-<xs:element name="addStimulusCodeResponseValidation" type="addStimulusCodeResponseValidationType"/>
-<xs:element name="ratingFooterButton" type="ratingFooterButtonType"/>
-<xs:element name="targetFooterButton" type="targetFooterButtonType"/>
-<xs:element name="actionFooterButton" type="actionFooterButtonType"/>
-<xs:element name="addPadding" type="addPaddingType"/>
-<xs:element name="localStorageData" type="localStorageDataType"/>
-<xs:element name="stimuliValidation" type="stimuliValidationType"/>
-<xs:element name="addKeyboardDebug" type="addKeyboardDebugType"/>
-<xs:element name="uploadUsersDataMenu" type="uploadUsersDataMenuType"/>
-<xs:element name="addDebugWidgets" type="addDebugWidgetsType"/>
-<xs:element name="allMetadataFields" type="allMetadataFieldsType"/>
-<xs:element name="metadataField" type="metadataFieldType"/>
-<xs:element name="stimulusMetadataField" type="stimulusMetadataFieldType"/>
-<xs:element name="metadataFieldConnection" type="metadataFieldConnectionType"/>
-<xs:element name="metadataFieldVisibilityDependant" type="metadataFieldVisibilityDependantType"/>
-<xs:element name="metadataFieldDateTriggered" type="metadataFieldDateTriggeredType"/>
-<xs:element name="saveMetadataButton" type="saveMetadataButtonType"/>
-<xs:element name="createUserButton" type="createUserButtonType"/>
-<xs:element name="switchUserIdButton" type="switchUserIdButtonType"/>
-<xs:element name="selectUserMenu" type="selectUserMenuType"/>
-<xs:element name="selectLocaleMenu" type="selectLocaleMenuType"/>
-<xs:element name="eraseLocalStorageButton" type="eraseLocalStorageButtonType"/>
-<xs:element name="eraseUsersDataButton" type="eraseUsersDataButtonType"/>
-<xs:element name="showCurrentMs" type="showCurrentMsType"/>
-<xs:element name="serverValueAssign" type="serverValueAssignType"/>
-<xs:element name="serverValueComplete" type="serverValueCompleteType"/>
-<xs:element name="cancelPauseTimers" type="cancelPauseTimersType"/>
-<xs:element name="cancelPauseAll" type="cancelPauseAllType"/>
-<xs:element name="showStimulusProgress" type="showStimulusProgressType"/>
-<xs:element name="displayCompletionCode" type="displayCompletionCodeType"/>
-<xs:element name="generateCompletionCode" type="generateCompletionCodeType"/>
-<xs:element name="sendAllData" type="sendAllDataType"/>
-<xs:element name="sendMetadata" type="sendMetadataType"/>
-<xs:element name="redirectToUrl" type="redirectToUrlType"/>
-<xs:element name="eraseLocalStorageOnWindowClosing" type="eraseLocalStorageOnWindowClosingType"/>
-<xs:element name="keepStimulus" type="keepStimulusType"/>
-<xs:element name="removeMatchingStimulus" type="removeMatchingStimulusType"/>
-<xs:element name="centrePage" type="centrePageType"/>
-<xs:element name="clearPage" type="clearPageType"/>
-<xs:element name="backgroundImage" type="backgroundImageType"/>
-<xs:element name="allMenuItems" type="allMenuItemsType"/>
-<xs:element name="prevStimulusButton" type="prevStimulusButtonType"/>
-<xs:element name="nextStimulusButton" type="nextStimulusButtonType"/>
-<xs:element name="nextStimulus" type="nextStimulusType"/>
-<xs:element name="prevStimulus" type="prevStimulusType"/>
-<xs:element name="nextMatchingStimulus" type="nextMatchingStimulusType"/>
-<xs:element name="addKinTypeGui" type="addKinTypeGuiType"/>
-<xs:element name="hasGetParameter" type="hasGetParameterType"/>
-<xs:element name="hasMetadataValue" type="hasMetadataValueType"/>
-<xs:element name="setMetadataValue" type="setMetadataValueType"/>
-<xs:element name="matchOnEvalTokens" type="matchOnEvalTokensType"/>
-<xs:element name="progressIndicator" type="progressIndicatorType"/>
-<xs:element name="setMetadataEvalTokens" type="setMetadataEvalTokensType"/>
-<xs:element name="activateRandomItem" type="activateRandomItemType"/>
-<xs:element name="gotoPresenter" type="gotoPresenterType"/>
-<xs:element name="gotoNextPresenter" type="gotoNextPresenterType"/>
-<xs:element name="logTimeStamp" type="logTimeStampType"/>
-<xs:element name="zeroStimulusStopwatch" type="zeroStimulusStopwatchType"/>
-<xs:element name="stopStimulusStopwatch" type="stopStimulusStopwatchType"/>
-<xs:element name="hardwareTimeStamp" type="hardwareTimeStampType"/>
-<xs:element name="recorderToneInjection" type="recorderToneInjectionType"/>
-<xs:element name="dtmfTone" type="dtmfToneType"/>
-<xs:element name="audioButton" type="audioButtonType"/>
-<xs:element name="preloadAllStimuli" type="preloadAllStimuliType"/>
-<xs:element name="showStimulus" type="showStimulusType"/>
-<xs:element name="showStimulusGrid" type="showStimulusGridType"/>
-<xs:element name="matchingStimulusGrid" type="matchingStimulusGridType"/>
-<xs:element name="pause" type="pauseType"/>
-<xs:element name="doLater" type="doLaterType"/>
-<xs:element name="requestNotification" type="requestNotificationType"/>
-<xs:element name="startTimer" type="startTimerType"/>
-<xs:element name="compareTimer" type="compareTimerType"/>
-<xs:element name="clearTimer" type="clearTimerType"/>
-<xs:element name="logTimerValue" type="logTimerValueType"/>
-<xs:element name="timerLabel" type="timerLabelType"/>
-<xs:element name="randomMsPause" type="randomMsPauseType"/>
-<xs:element name="evaluatePause" type="evaluatePauseType"/>
-<xs:element name="addTimerTrigger" type="addTimerTriggerType"/>
-<xs:element name="startFrameRateTimer" type="startFrameRateTimerType"/>
-<xs:element name="addMediaTrigger" type="addMediaTriggerType"/>
-<xs:element name="addRecorderDtmfTrigger" type="addRecorderDtmfTriggerType"/>
-<xs:element name="addRecorderLevelTrigger" type="addRecorderLevelTriggerType"/>
-<xs:element name="triggerDefinition" type="triggerDefinitionType"/>
-<xs:element name="habituationParadigmListener" type="habituationParadigmListenerType"/>
-<xs:element name="triggerMatching" type="triggerMatchingType"/>
-<xs:element name="triggerRandom" type="triggerRandomType"/>
-<xs:element name="resetTrigger" type="resetTriggerType"/>
-<xs:element name="countdownLabel" type="countdownLabelType"/>
-<xs:element name="stimulusPause" type="stimulusPauseType"/>
-<xs:element name="stimulusLabel" type="stimulusLabelType"/>
-<xs:element name="kinTypeStringDiagram" type="kinTypeStringDiagramType"/>
-<xs:element name="loadKinTypeStringDiagram" type="loadKinTypeStringDiagramType"/>
-<xs:element name="editableKinEntitesDiagram" type="editableKinEntitesDiagramType"/>
-<xs:element name="existingUserCheck" type="existingUserCheckType"/>
-<xs:element name="table" type="tableType"/>
-<xs:element name="row" type="rowType"/>
-<xs:element name="column" type="columnType"/>
-<xs:element name="regionAppend" type="regionAppendType"/>
-<xs:element name="regionStyle" type="regionStyleType"/>
-<xs:element name="regionCodeStyle" type="regionCodeStyleType"/>
-<xs:element name="regionReplace" type="regionReplaceType"/>
-<xs:element name="regionClear" type="regionClearType"/>
-<xs:element name="regionDragDrop" type="regionDragDropType"/>
-<xs:element name="stimulusPresent" type="stimulusPresentType"/>
-<xs:element name="stimulusImage" type="stimulusImageType"/>
-<xs:element name="stimulusCodeImage" type="stimulusCodeImageType"/>
-<xs:element name="stimulusCodeImageButton" type="stimulusCodeImageButtonType"/>
-<xs:element name="stimulusCodeVideo" type="stimulusCodeVideoType"/>
-<xs:element name="stimulusVideo" type="stimulusVideoType"/>
-<xs:element name="stimulusCodeAudio" type="stimulusCodeAudioType"/>
-<xs:element name="stimulusAudio" type="stimulusAudioType"/>
-<xs:element name="playMedia" type="playMediaType"/>
-<xs:element name="rewindMedia" type="rewindMediaType"/>
-<xs:element name="pauseMedia" type="pauseMediaType"/>
-<xs:element name="logMediaTimeStamp" type="logMediaTimeStampType"/>
-<xs:element name="stimulusImageCapture" type="stimulusImageCaptureType"/>
-<xs:element name="VideoPanel" type="VideoPanelType"/>
-<xs:element name="AnnotationTimelinePanel" type="AnnotationTimelinePanelType"/>
-<xs:element name="audioInputSelectWeb" type="audioInputSelectWebType"/>
-<xs:element name="videoInputSelectWeb" type="videoInputSelectWebType"/>
-<xs:element name="startAudioRecorderWeb" type="startAudioRecorderWebType"/>
-<xs:element name="startAudioRecorderApp" type="startAudioRecorderAppType"/>
-<xs:element name="stopAudioRecorder" type="stopAudioRecorderType"/>
-<xs:element name="startAudioRecorderTag" type="startAudioRecorderTagType"/>
-<xs:element name="endAudioRecorderTag" type="endAudioRecorderTagType"/>
-<xs:element name="showHtmlPopup" type="showHtmlPopupType"/>
-<xs:element name="helpDialogue" type="helpDialogueType"/>
-<xs:element name="userInfo" type="userInfoType"/>
-<xs:element name="versionData" type="versionDataType"/>
-<xs:element name="showColourReport" type="showColourReportType"/>
-<xs:element name="scoreLabel" type="scoreLabelType"/>
-<xs:element name="streamRecordStart" type="streamRecordStartType"/>
-<xs:element name="streamRecordStop" type="streamRecordStopType"/>
-<xs:element name="clearCurrentScore" type="clearCurrentScoreType"/>
-<xs:element name="scoreIncrement" type="scoreIncrementType"/>
-<xs:element name="bestScoreAboveThreshold" type="bestScoreAboveThresholdType"/>
-<xs:element name="totalScoreAboveThreshold" type="totalScoreAboveThresholdType"/>
-<xs:element name="scoreAboveThreshold" type="scoreAboveThresholdType"/>
-<xs:element name="resetStimulus" type="resetStimulusType"/>
-<xs:element name="submitTestResults" type="submitTestResultsType"/>
-<xs:element name="validateMetadata" type="validateMetadataType"/>
-<xs:element name="transmitResults" type="transmitResultsType"/>
-</xs:choice>
-</xs:group>
-<xs:group name="sequenceOnceOrdered_hasMediaLoadingButtonType">
+<xs:group name="sequenceOnceOrdered_hasTrueFalseErrorConditionType">
 <xs:sequence>
-<xs:element name="mediaLoaded" type="mediaLoadedType"/>
-<xs:element name="mediaLoadFailed" type="mediaLoadFailedType"/>
-<xs:element name="onActivate" type="onActivateType"/>
+<xs:element name="conditionTrue" type="conditionTrueType"/>
+<xs:element name="conditionFalse" type="conditionFalseType"/>
+<xs:element name="onError" type="onErrorType"/>
 </xs:sequence>
 </xs:group>
-<xs:group name="choiceAnyCount_isTimeCriticalType">
-<xs:choice>
-<xs:element name="disableButtonGroup" type="disableButtonGroupType"/>
-<xs:element name="enableButtonGroup" type="enableButtonGroupType"/>
-<xs:element name="hideButtonGroup" type="hideButtonGroupType"/>
-<xs:element name="styleButtonGroup" type="styleButtonGroupType"/>
-<xs:element name="showButtonGroup" type="showButtonGroupType"/>
-<xs:element name="requestFocus" type="requestFocusType"/>
-<xs:element name="logTimeStamp" type="logTimeStampType"/>
-<xs:element name="zeroStimulusStopwatch" type="zeroStimulusStopwatchType"/>
-<xs:element name="stopStimulusStopwatch" type="stopStimulusStopwatchType"/>
-<xs:element name="hardwareTimeStamp" type="hardwareTimeStampType"/>
-<xs:element name="recorderToneInjection" type="recorderToneInjectionType"/>
-<xs:element name="dtmfTone" type="dtmfToneType"/>
-<xs:element name="doLater" type="doLaterType"/>
-<xs:element name="clearTimer" type="clearTimerType"/>
-<xs:element name="regionStyle" type="regionStyleType"/>
-<xs:element name="playMedia" type="playMediaType"/>
-<xs:element name="rewindMedia" type="rewindMediaType"/>
-<xs:element name="pauseMedia" type="pauseMediaType"/>
-<xs:element name="logMediaTimeStamp" type="logMediaTimeStampType"/>
-<xs:element name="stopAudioRecorder" type="stopAudioRecorderType"/>
-<xs:element name="startAudioRecorderTag" type="startAudioRecorderTagType"/>
-<xs:element name="endAudioRecorderTag" type="endAudioRecorderTagType"/>
-</xs:choice>
+<xs:group name="sequenceOnceOrdered_hasUserCountType">
+<xs:sequence>
+<xs:element name="multipleUsers" type="multipleUsersType"/>
+<xs:element name="singleUser" type="singleUserType"/>
+</xs:sequence>
 </xs:group>
-<xs:group name="choiceAnyCount_groupMemberActivityType">
-<xs:choice>
-<xs:element name="groupMemberActivity" type="groupMemberActivityType"/>
-</xs:choice>
+<xs:group name="sequenceOnceOrdered_touchInputCaptureTypeType">
+<xs:sequence>
+<xs:element name="captureStart" type="captureStartType"/>
+<xs:element name="touchEnd" type="touchEndType"/>
+</xs:sequence>
 </xs:group>
 </xs:schema>

@@ -22,8 +22,15 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Writer;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 import nl.mpi.tg.eg.experimentdesigner.model.FeatureAttribute;
 import nl.mpi.tg.eg.experimentdesigner.model.FeatureType;
 
@@ -149,22 +156,70 @@ public class SchemaGenerator extends AbstractSchemaGenerator {
         }
     }
 
+    private static boolean isChoiceGroup(final String baseType) {
+        return baseType.startsWith("presenter") || baseType.startsWith(ChildType.choiceAnyCount.name());
+    }
+
+    private void addGroupElement(final Writer writer, final String childTypeName) throws IOException {
+        writer.append("<xs:element name=\"");
+        writer.append(childTypeName);
+        writer.append("\" type=\"");
+        writer.append(childTypeName);
+        writer.append("Type\"/>\n");
+    }
+
     private void addBaseTypes(Writer writer) throws IOException {
-        for (String baseType : childTypeLists.keySet()) {
-//            if ("allOnceUnordered_hasTrueFalseCondition".equals(baseType)) {
-            writer.append("<xs:group name=\"" + baseType + "Type\">\n");
-            writer.append("<xs:").append(baseType.startsWith("presenter") || baseType.startsWith(ChildType.choiceAnyCount.name()) ? "choice" : baseType.startsWith(ChildType.sequenceOnceOrdered.name()) ? "sequence" : "all").append(">\n");
-            for (String childTypeName : childTypeLists.get(baseType)) {
-                writer.append("<xs:element name=\"");
-                writer.append(childTypeName);
-                writer.append("\" type=\"");
-                writer.append(childTypeName);
-                writer.append("Type\"/>\n");
+        // The choice groups overlap heavily: several list around 200 elements, most of them the same.
+        // To keep the schema small for clients, elements that are in exactly the same set of choice groups
+        // are declared once in a shared group, which each of those choice groups then references.
+        // A choice containing a nested choice accepts exactly the same elements as the flattened choice,
+        // and because the shared groups are disjoint each element still occurs only once per choice (UPA).
+        // Sequence and all groups are written unchanged because their element order and counts matter.
+        final List<String> baseTypes = new ArrayList<>(childTypeLists.keySet());
+        Collections.sort(baseTypes);
+        final Map<String, Set<String>> choiceGroupsByElement = new LinkedHashMap<>();
+        for (String baseType : baseTypes) {
+            if (isChoiceGroup(baseType)) {
+                for (String childTypeName : childTypeLists.get(baseType)) {
+                    choiceGroupsByElement.computeIfAbsent(childTypeName, key -> new TreeSet<>()).add(baseType);
+                }
             }
-            writer.append("</xs:").append(baseType.startsWith("presenter") || baseType.startsWith(ChildType.choiceAnyCount.name()) ? "choice" : baseType.startsWith(ChildType.sequenceOnceOrdered.name()) ? "sequence" : "all").append(">\n");
+        }
+        final Map<Set<String>, List<String>> elementsByChoiceGroups = new LinkedHashMap<>();
+        for (Map.Entry<String, Set<String>> entry : choiceGroupsByElement.entrySet()) {
+            elementsByChoiceGroups.computeIfAbsent(entry.getValue(), key -> new ArrayList<>()).add(entry.getKey());
+        }
+        // only factor out sets that are used by more than one group and hold more than one element, the rest are written inline
+        final Map<Set<String>, String> sharedGroupNames = new HashMap<>();
+        for (Map.Entry<Set<String>, List<String>> entry : elementsByChoiceGroups.entrySet()) {
+            if (entry.getKey().size() > 1 && entry.getValue().size() > 1) {
+                final String sharedGroupName = "sharedChoice" + (sharedGroupNames.size() + 1) + "Type";
+                sharedGroupNames.put(entry.getKey(), sharedGroupName);
+                writer.append("<xs:group name=\"").append(sharedGroupName).append("\">\n");
+                writer.append("<xs:choice>\n");
+                for (String childTypeName : entry.getValue()) {
+                    addGroupElement(writer, childTypeName);
+                }
+                writer.append("</xs:choice>\n");
+                writer.append("</xs:group>\n");
+            }
+        }
+        for (String baseType : baseTypes) {
+            final String compositor = isChoiceGroup(baseType) ? "choice" : baseType.startsWith(ChildType.sequenceOnceOrdered.name()) ? "sequence" : "all";
+            writer.append("<xs:group name=\"" + baseType + "Type\">\n");
+            writer.append("<xs:").append(compositor).append(">\n");
+            final Set<String> referencedSharedGroups = new HashSet<>();
+            for (String childTypeName : childTypeLists.get(baseType)) {
+                final String sharedGroupName = isChoiceGroup(baseType) ? sharedGroupNames.get(choiceGroupsByElement.get(childTypeName)) : null;
+                if (sharedGroupName == null) {
+                    addGroupElement(writer, childTypeName);
+                } else if (referencedSharedGroups.add(sharedGroupName)) {
+                    writer.append("<xs:group ref=\"").append(sharedGroupName).append("\"/>\n");
+                }
+            }
+            writer.append("</xs:").append(compositor).append(">\n");
             writer.append("</xs:group>\n");
         }
-//        }
     }
 // todo: constrain back to always refer to an presenter that exists
 ////        writer.append("<xs:assert test=\"count(*/metadataField) le 0\"/>"); // todo: apply this test to enforce presenter type constraints if possible
