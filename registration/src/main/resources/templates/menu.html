@@ -64,7 +64,19 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
                         $.each(responseData, function (key, value) {
                             console.log(key);
                             console.log(value);
-                            $("#mediaSpan").append("<a href='media_" + value + ".zip'>" + value + "</a>&nbsp;");
+                            var dayDiv = $("<div/>").text(value + ": ").appendTo("#mediaSpan");
+                            $.getJSON('mediacount_' + value, function (count) {
+                                var chunkSize = 200;
+                                if (count <= chunkSize) {
+                                    dayDiv.append("<a href='media_" + value + ".zip'>all " + count + "</a>&nbsp;");
+                                } else {
+                                    for (var offset = 0; offset < count; offset += chunkSize) {
+                                        var last = Math.min(offset + chunkSize, count);
+                                        dayDiv.append("<a href='media_" + value + ".zip?offset=" + offset + "&limit=" + chunkSize + "'>" + (offset + 1) + "-" + last + "</a>&nbsp;");
+                                    }
+                                    dayDiv.append("(" + count + " files)");
+                                }
+                            });
                         });
                     });
                 </script>

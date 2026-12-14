@@ -101,8 +101,13 @@ public interface MediaDataRepository extends JpaRepository<MediaData, Long>, Med
 
     @Transactional
 //    List<MediaData> findAllBySubmitDateBetween(Date submitDateStart, Date submitDateEnd);
-    @Query("SELECT new MediaData(a.id, a.submitDate, a.experimentName, a.screenName, a.userId, a.stimulusId, a.recordingFormat, a.mediaUUID, a.downloadPermittedWindowMs, a.partNumber) FROM MediaData a WHERE (a.partNumber = 0 OR a.partNumber IS NULL) AND a.submitDate BETWEEN :start AND :end")
+    @Query("SELECT new MediaData(a.id, a.submitDate, a.experimentName, a.screenName, a.userId, a.stimulusId, a.recordingFormat, a.mediaUUID, a.downloadPermittedWindowMs, a.partNumber) FROM MediaData a WHERE (a.partNumber = 0 OR a.partNumber IS NULL) AND a.submitDate BETWEEN :start AND :end ORDER BY a.id ASC")
     List<MediaData> findBySubmitDateBetween(@Param("start") Instant start, @Param("end") Instant end);
+
+    @Transactional
+    @RestResource(exported = false)
+    @Query("SELECT count(a) FROM MediaData a WHERE (a.partNumber = 0 OR a.partNumber IS NULL) AND a.submitDate BETWEEN :start AND :end")
+    long countBySubmitDateBetween(@Param("start") Instant start, @Param("end") Instant end);
 
     @Query("SELECT new MediaData(a.id, a.submitDate, a.experimentName, a.screenName, a.userId, a.stimulusId, a.recordingFormat, a.mediaUUID, a.downloadPermittedWindowMs, a.partNumber) FROM MediaData a WHERE a.userId = :userId AND (a.partNumber = 0 OR a.partNumber IS NULL) ORDER BY a.submitDate ASC")
     @Transactional

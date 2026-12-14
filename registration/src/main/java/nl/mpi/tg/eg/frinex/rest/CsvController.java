@@ -50,6 +50,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
@@ -96,7 +97,9 @@ public class CsvController {
     @RequestMapping(value = "/media_{yearString}-{monthString}-{dayString}.zip", method = RequestMethod.GET)
     public ResponseEntity<StreamingResponseBody> downloadMediaZip(@PathVariable(value = "yearString", required = true) int selectedYear,
         @PathVariable(value = "monthString", required = true) int selectedMonth,
-        @PathVariable(value = "dayString", required = true) int selectedDay) {
+        @PathVariable(value = "dayString", required = true) int selectedDay,
+        @RequestParam(value = "offset", required = false, defaultValue = "0") int offset,
+        @RequestParam(value = "limit", required = false) Integer limit) {
         LocalDate localDate = LocalDate.of(selectedYear, selectedMonth, selectedDay);
         ZoneId zone = ZoneId.systemDefault();
         Instant selectedStartDate = localDate.atStartOfDay(zone).toInstant();
@@ -106,7 +109,10 @@ public class CsvController {
 //        System.out.println(selectedDateString);
         StreamingResponseBody stream = outputStream -> {
             try ( ZipOutputStream zipOut = new ZipOutputStream(outputStream)) {
-                for (MediaData mediaData : mediaDataRepository.findBySubmitDateBetween(selectedStartDate, selectedEndDate)) {
+                final List<MediaData> allMedia = mediaDataRepository.findBySubmitDateBetween(selectedStartDate, selectedEndDate);
+                final int fromIndex = Math.min(Math.max(offset, 0), allMedia.size());
+                final int toIndex = (limit == null || limit < 0) ? allMedia.size() : (int) Math.min((long) fromIndex + limit, allMedia.size());
+                for (MediaData mediaData : allMedia.subList(fromIndex, toIndex)) {
                     final String fileName = mediaData.getUserId() + "_" + mediaData.getScreenName() + "_"
                             + mediaData.getStimulusId() + "_" + mediaData.getId() + "."
                             + mediaData.getRecordingFormat().name();
@@ -117,10 +123,20 @@ public class CsvController {
             }
         };
 
+        final String chunkSuffix = (limit == null && offset <= 0) ? "" : "_" + offset + "-" + (limit == null ? "end" : String.valueOf(offset + limit));
         return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"media_" + selectedDateString + ".zip\"")
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"media_" + selectedDateString + chunkSuffix + ".zip\"")
                 .contentType(MediaType.APPLICATION_OCTET_STREAM)
                 .body(stream);
+    }
+
+    @RequestMapping(value = "/mediacount_{yearString}-{monthString}-{dayString}", method = RequestMethod.GET)
+    public long countMedia(@PathVariable(value = "yearString", required = true) int selectedYear,
+        @PathVariable(value = "monthString", required = true) int selectedMonth,
+        @PathVariable(value = "dayString", required = true) int selectedDay) {
+        LocalDate localDate = LocalDate.of(selectedYear, selectedMonth, selectedDay);
+        ZoneId zone = ZoneId.systemDefault();
+        return mediaDataRepository.countBySubmitDateBetween(localDate.atStartOfDay(zone).toInstant(), localDate.plusDays(1).atStartOfDay(zone).toInstant());
     }
 
 //    @RequestMapping(value = "/audio_{yearString}-{monthString}-{dayString}.zip", method = RequestMethod.GET)
