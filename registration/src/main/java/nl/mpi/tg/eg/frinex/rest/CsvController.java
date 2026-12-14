@@ -136,7 +136,7 @@ public class CsvController {
         @PathVariable(value = "dayString", required = true) int selectedDay) {
         LocalDate localDate = LocalDate.of(selectedYear, selectedMonth, selectedDay);
         ZoneId zone = ZoneId.systemDefault();
-        return mediaDataRepository.countBySubmitDateBetween(localDate.atStartOfDay(zone).toInstant(), localDate.plusDays(1).atStartOfDay(zone).toInstant());
+        return mediaDataRepository.findBySubmitDateBetween(localDate.atStartOfDay(zone).toInstant(), localDate.plusDays(1).atStartOfDay(zone).toInstant()).size();
     }
 
 //    @RequestMapping(value = "/audio_{yearString}-{monthString}-{dayString}.zip", method = RequestMethod.GET)
